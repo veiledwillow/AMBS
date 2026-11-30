@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alpha Ministries Bead Studio — Jeannette, PA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            stoneLight: '#F3F1EC',
+            stoneBorder: '#E5E0D8',
+            charcoal: '#242220',
+            slateWarm: '#68635E',
+            brass: '#B8924A',
+            brassDark: '#967332',
+            brassLight: '#F4ECE0',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input {
+      user-select: text;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CFC4;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8924A;
+    }
+    .canvas-bg-pattern {
+      background-color: #FAF9F6;
+      background-image: radial-gradient(#DFD9CE 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-charcoal font-sans h-screen w-screen overflow-hidden flex flex-col">
+
+  <!-- TOP STUDIO HEADER -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-stoneBorder px-3 py-2 md:px-5 md:py-2.5 flex flex-wrap items-center justify-between gap-2 z-30 shadow-xs">
+    <!-- Brand + Editable Project Title -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-brass to-brassDark text-white flex items-center justify-center shadow-xs shrink-0">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="8" stroke-dasharray="3 2"/>
+          <circle cx="12" cy="4" r="2" fill="currentColor"/>
+          <circle cx="19" cy="15" r="2" fill="currentColor"/>
+          <circle cx="5" cy="15" r="2" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="flex flex-col min-w-0">
+        <div class="flex items-center gap-1.5">
+          <input
+            id="projectTitleInput"
+            type="text"
+            value="Celestial Amethyst Design #1"
+            aria-label="Project Title"
+            class="font-serif font-bold text-lg md:text-xl text-charcoal bg-transparent border-b border-transparent hover:border-stoneBorder focus:border-brass focus:outline-none truncate max-w-[180px] sm:max-w-[260px]"
+          />
+          <span id="saveBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-stoneLight text-slateWarm">
+            Saved
+          </span>
+        </div>
+        <span class="text-[11px] text-slateWarm hidden sm:block">Alpha Ministries Bead Studio • Jeannette, PA</span>
+      </div>
+    </div>
+
+    <!-- Base Style & Size Selectors -->
+    <div class="flex items-center gap-1.5 md:gap-2 overflow-x-auto py-0.5">
+      <div class="inline-flex bg-stoneLight p-1 rounded-xl border border-stoneBorder" role="group" aria-label="Base Style">
+        <button data-style="bracelet" class="style-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-charcoal shadow-xs">Bracelet</button>
+        <button data-style="necklace" class="style-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slateWarm hover:text-charcoal">Necklace</button>
+        <button data-style="rosary" class="style-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slateWarm hover:text-charcoal">Rosary</button>
+        <button data-style="keychain" class="style-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slateWarm hover:text-charcoal">Keychain</button>
+      </div>
+
+      <select id="sizeSelector" aria-label="Strand Size" class="bg-white border border-stoneBorder rounded-xl px-2.5 py-1.5 text-xs font-semibold text-charcoal focus:outline-none focus:border-brass shadow-2xs cursor-pointer">
+        <!-- Populated dynamically based on Base Style -->
+      </select>
+    </div>
+
+    <!-- Right Action Toolbar -->
+    <div class="flex items-center gap-1.5">
+      <button id="undoBtn" title="Undo" class="p-2 rounded-xl bg-stoneLight hover:bg-stoneBorder/70 text-charcoal disabled:opacity-40 transition-colors" disabled>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+      </button>
+      <button id="redoBtn" title="Redo" class="p-2 rounded-xl bg-stoneLight hover:bg-stoneBorder/70 text-charcoal disabled:opacity-40 transition-colors" disabled>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+      </button>
+
+      <button id="symmetryBtn" title="Mirror Symmetry Mode" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-stoneBorder bg-white hover:bg-stoneLight text-xs font-semibold text-slateWarm transition-all">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/></svg>
+        <span class="hidden md:inline">Mirror</span>
+      </button>
+
+      <button id="seedFillBtn" title="Fill remaining strand with 2mm seed beads" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-stoneBorder bg-white hover:bg-brassLight text-xs font-semibold text-charcoal transition-all">
+        <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-sky-400 to-pink-400"></span>
+        <span class="hidden sm:inline">Seed Fill</span>
+      </button>
+
+      <button id="recipeBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brassLight hover:bg-brass/20 border border-brass/30 text-brassDark text-xs font-semibold transition-colors">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+        <span>Recipe</span>
+      </button>
+
+      <button id="exportPngBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-charcoal hover:bg-charcoal/90 text-white text-xs font-semibold shadow-xs transition-colors">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="hidden sm:inline">Save PNG</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE: CENTER CANVAS + RESPONSIVE DRAWER -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+
+    <!-- CENTER INTERACTIVE CANVAS STAGE -->
+    <main class="flex-1 relative flex flex-col canvas-bg-pattern overflow-hidden min-h-[44vh] lg:min-h-0">
+
+      <!-- Floating Top Telemetry Pills -->
+      <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-10">
+        <!-- Capacity & Length Pill -->
+        <div class="pointer-events-auto bg-white/95 backdrop-blur-sm border border-stoneBorder rounded-2xl px-3.5 py-2 shadow-xs flex items-center gap-3">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider font-bold text-slateWarm">Strand Fill</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="currentMmLabel" class="text-sm font-bold text-charcoal">0.0 mm</span>
+              <span class="text-xs text-slateWarm">/ <span id="targetMmLabel">178 mm</span></span>
+            </div>
+          </div>
+          <div class="w-20 sm:w-28 h-2 bg-stoneLight rounded-full overflow-hidden border border-stoneBorder/60">
+            <div id="fillProgressBar" class="h-full bg-gradient-to-r from-brass to-amber-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="fillPercentLabel" class="text-xs font-bold text-brassDark">0%</span>
+        </div>
+
+        <!-- Live Item Count & Quick Motif Repeat -->
+        <div class="pointer-events-auto flex items-center gap-2">
+          <button id="repeatPatternBtn" title="Repeat current bead sequence to fill remaining strand" class="bg-white/95 hover:bg-brassLight border border-stoneBorder hover:border-brass/40 rounded-2xl px-3 py-2 shadow-xs flex items-center gap-1.5 text-xs font-semibold text-charcoal transition-all">
+            <svg class="w-3.5 h-3.5 text-brassDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Repeat Motif</span>
+          </button>
+
+          <div class="bg-white/95 backdrop-blur-sm border border-stoneBorder rounded-2xl px-3.5 py-2 shadow-xs flex items-center gap-2">
+            <span class="text-xs text-slateWarm font-medium">Items:</span>
+            <span id="totalItemsLabel" class="text-sm font-bold text-charcoal">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rosary Sub-Controls (Visible only when Rosary is active) -->
+      <div id="rosarySubControls" class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-10 bg-white/95 backdrop-blur-sm border border-stoneBorder rounded-full p-1 shadow-xs flex items-center gap-1">
+        <button data-rosary-zone="hailMary" class="rosary-zone-btn px-3 py-1 rounded-full text-xs font-semibold bg-charcoal text-white transition-all">Hail Mary (53)</button>
+        <button data-rosary-zone="ourFather" class="rosary-zone-btn px-3 py-1 rounded-full text-xs font-semibold text-slateWarm hover:text-charcoal transition-all">Our Father (6)</button>
+        <button data-rosary-zone="centerpiece" class="rosary-zone-btn px-3 py-1 rounded-full text-xs font-semibold text-slateWarm hover:text-charcoal transition-all">Centerpiece</button>
+        <button data-rosary-zone="crucifix" class="rosary-zone-btn px-3 py-1 rounded-full text-xs font-semibold text-slateWarm hover:text-charcoal transition-all">Crucifix</button>
+      </div>
+
+      <!-- Interactive Canvas Container -->
+      <div id="canvasWrapper" class="flex-1 w-full h-full relative flex items-center justify-center">
+        <canvas id="studioCanvas" class="w-full h-full block touch-none cursor-grab active:cursor-grabbing"></canvas>
+      </div>
+
+      <!-- Selected Bead Floating Action Bar -->
+      <div id="selectionBar" class="hidden absolute bottom-14 left-1/2 -translate-x-1/2 z-20 bg-white/95 backdrop-blur-md border border-brass/50 rounded-2xl px-3 py-2 shadow-lg flex items-center gap-2 transition-all">
+        <div class="flex items-center gap-2 pr-2 border-r border-stoneBorder">
+          <span id="selectedBeadDot" class="w-4 h-4 rounded-full border border-black/15 shrink-0"></span>
+          <div class="leading-tight">
+            <div id="selectedBeadName" class="text-xs font-bold text-charcoal whitespace-nowrap">Amethyst</div>
+            <div id="selectedBeadSize" class="text-[10px] text-slateWarm">8mm</div>
+          </div>
+        </div>
+        <button id="moveLeftBtn" title="Move Backward" class="p-1.5 rounded-lg hover:bg-stoneLight text-charcoal">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="moveRightBtn" title="Move Forward" class="p-1.5 rounded-lg hover:bg-stoneLight text-charcoal">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button id="replaceModeBtn" title="Tap any catalog bead to replace this selected bead" class="px-2 py-1 rounded-lg bg-brassLight hover:bg-brass/25 text-brassDark border border-brass/30 text-xs font-semibold whitespace-nowrap">
+          Replace
+        </button>
+        <button id="duplicateBeadBtn" title="Duplicate Bead" class="px-2 py-1 rounded-lg bg-stoneLight hover:bg-stoneBorder text-xs font-semibold text-charcoal">
+          +1
+        </button>
+        <button id="deleteBeadBtn" title="Remove Bead" class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </button>
+        <button id="deselectBtn" title="Close" class="p-1 rounded-lg text-slateWarm hover:text-charcoal">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Bottom Canvas Controls (Zoom, Wire Color, Preset Load, Clear) -->
+      <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
+        <!-- Left: Zoom + Preset Starter -->
+        <div class="pointer-events-auto flex items-center gap-1.5">
+          <div class="bg-white/95 border border-stoneBorder rounded-full px-2.5 py-1 shadow-xs flex items-center gap-1.5">
+            <button id="zoomOutBtn" class="text-slateWarm hover:text-charcoal font-bold text-sm px-1">−</button>
+            <span id="zoomLabel" class="text-xs font-semibold text-charcoal min-w-[38px] text-center">100%</span>
+            <button id="zoomInBtn" class="text-slateWarm hover:text-charcoal font-bold text-sm px-1">+</button>
+          </div>
+          <button id="loadPresetBtn" class="bg-white/95 hover:bg-stoneLight border border-stoneBorder rounded-full px-3 py-1 shadow-xs text-xs font-semibold text-slateWarm hover:text-charcoal transition-colors">
+            Inspire Me
+          </button>
+        </div>
+
+        <!-- Center: Cord / Wire Metal Finish -->
+        <div class="pointer-events-auto hidden sm:flex items-center gap-1.5 bg-white/95 border border-stoneBorder rounded-full px-3 py-1 shadow-xs">
+          <span class="text-[11px] font-semibold text-slateWarm mr-1">Wire/Cord:</span>
+          <button data-wire="silk" title="Natural Silk Cord" class="wire-btn w-4 h-4 rounded-full bg-[#D8D2C5] ring-2 ring-brass ring-offset-1"></button>
+          <button data-wire="gold" title="18k Gold Wire" class="wire-btn w-4 h-4 rounded-full bg-gradient-to-br from-[#F3D88C] to-[#B38728]"></button>
+          <button data-wire="silver" title="Sterling Silver Wire" class="wire-btn w-4 h-4 rounded-full bg-gradient-to-br from-[#F0F2F5] to-[#9AA1A9]"></button>
+          <button data-wire="bronze" title="Antique Bronze Chain" class="wire-btn w-4 h-4 rounded-full bg-gradient-to-br from-[#8C6D46] to-[#4A3720]"></button>
+          <button data-wire="obsidian" title="Black Elastic Cord" class="wire-btn w-4 h-4 rounded-full bg-[#2C2A29]"></button>
+        </div>
+
+        <!-- Right: Clear Strand -->
+        <div class="pointer-events-auto">
+          <button id="clearCanvasBtn" title="Clear Strand" class="bg-white/95 hover:bg-red-50 border border-stoneBorder hover:border-red-200 rounded-full p-2 shadow-xs text-slateWarm hover:text-red-600 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- LIBRARY DRAWER (Bottom on Mobile/Tablet, Right Side on Desktop) -->
+    <aside class="h-[46vh] lg:h-full lg:w-[430px] xl:w-[470px] bg-white border-t lg:border-t-0 lg:border-l border-stoneBorder flex flex-col z-20 shadow-lg">
+
+      <!-- Category Tabs -->
+      <div class="flex items-center border-b border-stoneBorder bg-stoneLight/60 px-2 pt-2 gap-1 overflow-x-auto shrink-0">
+        <button data-cat="all" class="cat-tab px-2.5 py-2 rounded-t-xl text-xs font-bold whitespace-nowrap bg-white text-charcoal border-t border-x border-stoneBorder -mb-px">
+          All (145+)
+        </button>
+        <button data-cat="crystals" class="cat-tab px-2.5 py-2 rounded-t-xl text-xs font-semibold whitespace-nowrap text-slateWarm hover:text-charcoal">
+          Crystals & Crackle
+        </button>
+        <button data-cat="gemstones" class="cat-tab px-2.5 py-2 rounded-t-xl text-xs font-semibold whitespace-nowrap text-slateWarm hover:text-charcoal">
+          Gemstones & Pearls
+        </button>
+        <button data-cat="novelty" class="cat-tab px-2.5 py-2 rounded-t-xl text-xs font-semibold whitespace-nowrap text-slateWarm hover:text-charcoal">
+          Novelty & Shapes
+        </button>
+        <button data-cat="spacers" class="cat-tab px-2.5 py-2 rounded-t-xl text-xs font-semibold whitespace-nowrap text-slateWarm hover:text-charcoal">
+          Spacers & Caps
+        </button>
+        <button data-cat="seeds" class="cat-tab px-2.5 py-2 rounded-t-xl text-xs font-semibold whitespace-nowrap text-slateWarm hover:text-charcoal">
+          Seed & Bugle
+        </button>
+        <button data-cat="charms" class="cat-tab px-2.5 py-2 rounded-t-xl text-xs font-semibold whitespace-nowrap text-slateWarm hover:text-charcoal">
+          Charms & Rosary
+        </button>
+      </div>
+
+      <!-- Search & Vibe/Size Filters -->
+      <div class="p-2.5 border-b border-stoneBorder space-y-2 bg-white shrink-0">
+        <div class="flex items-center gap-2">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <svg class="w-3.5 h-3.5 text-slateWarm absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              id="librarySearchInput"
+              type="text"
+              placeholder="Search crackle, AB, porcelain, caps, seed, cross..."
+              class="w-full pl-8 pr-7 py-1.5 bg-stoneLight/80 border border-stoneBorder rounded-xl text-xs text-charcoal placeholder:text-slateWarm focus:outline-none focus:bg-white focus:border-brass"
+            />
+            <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slateWarm hover:text-charcoal text-xs font-bold">✕</button>
+          </div>
+
+          <!-- Size Filter Dropdown -->
+          <select id="sizeFilterSelect" aria-label="Filter by mm size" class="bg-stoneLight/80 border border-stoneBorder rounded-xl px-2.5 py-1.5 text-xs font-semibold text-charcoal focus:outline-none focus:border-brass">
+            <option value="all">All Sizes</option>
+            <option value="2">1.8–3mm</option>
+            <option value="4">4mm</option>
+            <option value="6">6mm</option>
+            <option value="8">8mm</option>
+            <option value="10">10mm</option>
+            <option value="12">12mm+</option>
+          </select>
+        </div>
+
+        <!-- Vibe / Finish Filter Pills -->
+        <div id="vibeFilterRow" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <button data-vibe="all" class="vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-charcoal text-white shrink-0">All Finishes</button>
+          <button data-vibe="AB/Iridescent" class="vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stoneLight text-slateWarm hover:text-charcoal shrink-0 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300"></span>AB / Iridescent</button>
+          <button data-vibe="Gold" class="vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stoneLight text-slateWarm hover:text-charcoal shrink-0 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-yellow-500"></span>Gold</button>
+          <button data-vibe="Silver" class="vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stoneLight text-slateWarm hover:text-charcoal shrink-0 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Silver</button>
+          <button data-vibe="Pastel" class="vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stoneLight text-slateWarm hover:text-charcoal shrink-0 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-pink-300"></span>Pastel</button>
+          <button data-vibe="Dark/Moody" class="vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stoneLight text-slateWarm hover:text-charcoal shrink-0 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-950"></span>Dark / Moody</button>
+          <button data-vibe="Earth" class="vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stoneLight text-slateWarm hover:text-charcoal shrink-0 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-700"></span>Earth & Stone</button>
+        </div>
+      </div>
+
+      <!-- Catalog Grid -->
+      <div id="catalogGrid" class="flex-1 overflow-y-auto p-3 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-3 gap-2.5 content-start bg-alabaster/60">
+        <!-- Cards rendered dynamically -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- TOAST NOTIFICATION (Replaces alert) -->
+  <div id="studioToast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 bg-charcoal text-white px-4 py-2 rounded-full text-xs font-semibold shadow-lg flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-brass"></span>
+    <span id="studioToastText">Notification</span>
+  </div>
+
+  <!-- RECIPE / INVENTORY SUMMARY MODAL -->
+  <div id="recipeModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stoneBorder rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-stoneBorder flex items-center justify-between bg-alabaster">
+        <div>
+          <h2 class="font-serif font-bold text-xl text-charcoal">Beading Recipe & Assembly Guide</h2>
+          <p id="recipeSubtitle" class="text-xs text-slateWarm">Itemized breakdown for your physical build</p>
+        </div>
+        <button id="closeRecipeModalBtn" class="p-2 rounded-full hover:bg-stoneLight text-slateWarm hover:text-charcoal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="recipeListContainer" class="p-5 overflow-y-auto flex-1 space-y-2.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-stoneBorder bg-alabaster flex items-center justify-between gap-3">
+        <div class="text-xs text-slateWarm">
+          Total Length: <strong id="recipeTotalLength" class="text-charcoal">0 mm</strong> • <strong id="recipeTotalCount" class="text-charcoal">0 pcs</strong>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="copyRecipeBtn" class="px-3.5 py-2 rounded-xl bg-stoneLight hover:bg-stoneBorder text-xs font-semibold text-charcoal transition-colors">
+            Copy List
+          </button>
+          <button id="downloadRecipePngBtn" class="px-4 py-2 rounded-xl bg-charcoal hover:bg-charcoal/90 text-white text-xs font-semibold transition-colors">
+            Export Snapshot
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM CLEAR MODAL -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stoneBorder rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <h3 class="font-serif font-bold text-xl text-charcoal">Clear Current Design?</h3>
+      <p class="text-xs text-slateWarm leading-relaxed">This will remove all beads, spacers, and charms from your current strand. You can still use Undo if you change your mind.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelClearBtn" class="px-4 py-2 rounded-xl bg-stoneLight text-xs font-semibold text-charcoal hover:bg-stoneBorder">Keep Design</button>
+        <button id="confirmClearBtn" class="px-4 py-2 rounded-xl bg-red-600 text-xs font-semibold text-white hover:bg-red-700">Clear Strand</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * AURACRAFT 2D JEWELRY & BEADING STUDIO
+     * Expanded 145+ Procedural Bead, Crystal, Spacer, Novelty & Seed Bead Studio
+     */
+
+    // =========================================================================
+    // 1. MASSIVE EXPANDED PROCEDURAL CATALOG (148 DISTINCT ITEMS)
+    // =========================================================================
+    const CATALOG = [
+      // -----------------------------------------------------------------------
+      // A. CRYSTALS, CRACKLE GLASS, PAVÉ DISCO & AB FACETED (32 items)
+      // -----------------------------------------------------------------------
+      { id: 'crackle-white-8', name: 'White Ice Crackle Crystal', category: 'crystals', subType: 'crackle', shape: 'round', mm: 8, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#E2E8F0', '#94A3B8'], crackle: true, luster: 'vitreous', note: 'Shattered clear ice glass' },
+      { id: 'crackle-white-10', name: 'White Crackle Sphere 10mm', category: 'crystals', subType: 'crackle', shape: 'round', mm: 10, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#F1F5F9', '#CBD5E1'], crackle: true, luster: 'vitreous', note: 'Large frosted ice fracture' },
+      { id: 'crackle-champagne-8', name: 'Shattered Champagne Crackle', category: 'crystals', subType: 'crackle', shape: 'round', mm: 8, vibe: 'Gold', colors: ['#FEF9C3', '#FDE047', '#A16207'], crackle: true, luster: 'vitreous', note: 'Golden sparkling crackle glass' },
+      { id: 'crackle-amber-10', name: 'Shattered Yellow-Amber Glass', category: 'crystals', subType: 'crackle', shape: 'round', mm: 10, vibe: 'Earth', colors: ['#FEF08A', '#D97706', '#78350F'], crackle: true, luster: 'vitreous', note: 'Warm honey-tinted crackle' },
+      { id: 'crackle-galaxy-8', name: 'Deep Blue-Purple Galaxy', category: 'crystals', subType: 'crackle', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#93C5FD', '#3B82F6', '#3B0764'], dualTone: '#7E22CE', crackle: true, luster: 'vitreous', note: 'Ocean & nebula snowflake crackle' },
+      { id: 'crackle-ocean-snow-8', name: 'Ocean Snowflake Crackle', category: 'crystals', subType: 'crackle', shape: 'round', mm: 8, vibe: 'AB/Iridescent', colors: ['#E0F2FE', '#0284C7', '#1E1B4B'], dualTone: '#38BDF8', crackle: true, luster: 'vitreous', note: 'Frosty sea-blue swirl crackle' },
+      { id: 'crackle-black-purple-8', name: 'Black-Purple Amethyst Crackle', category: 'crystals', subType: 'crackle', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#E879F9', '#701A75', '#09090B'], dualTone: '#A855F7', crackle: true, luster: 'vitreous', note: 'Midnight violet dual-tone' },
+      { id: 'crackle-magenta-black-6', name: 'Magenta-Obsidian Crackle', category: 'crystals', subType: 'crackle', shape: 'round', mm: 6, vibe: 'Dark/Moody', colors: ['#F472B6', '#9D174D', '#09090B'], dualTone: '#EC4899', crackle: true, luster: 'vitreous', note: '6mm dark berry crackle glass' },
+      { id: 'crackle-mint-clear-8', name: 'Seafoam Clear Crackle', category: 'crystals', subType: 'crackle', shape: 'round', mm: 8, vibe: 'Pastel', colors: ['#CCFBF1', '#2DD4BF', '#115E59'], crackle: true, luster: 'vitreous', note: 'Aqua glacier crackle' },
+
+      // Faceted & AB Prism Crystals (Round, Rondelle, Bicone, Teardrop, Cube)
+      { id: 'ab-champagne-8', name: 'Aurora Champagne AB Crystal', category: 'crystals', subType: 'faceted', shape: 'faceted', mm: 8, vibe: 'AB/Iridescent', colors: ['#FFFBEB', '#FDE68A', '#B45309'], flashColor: '#38BDF8', luster: 'faceted', note: 'Rainbow prism champagne cut' },
+      { id: 'ab-clear-round-8', name: 'AB Clear Faceted Crystal', category: 'crystals', subType: 'faceted', shape: 'faceted', mm: 8, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#E0E7FF', '#94A3B8'], flashColor: '#F472B6', luster: 'faceted', note: 'Aurora Borealis prism sphere' },
+      { id: 'ab-clear-round-6', name: 'AB Clear Crystal 6mm', category: 'crystals', subType: 'faceted', shape: 'faceted', mm: 6, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#E0F2FE', '#94A3B8'], flashColor: '#A855F7', luster: 'faceted', note: '6mm iridescent accent crystal' },
+      { id: 'ab-bicone-4', name: 'AB Crystal Bicone 4mm', category: 'crystals', subType: 'faceted', shape: 'bicone', mm: 4, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#BAE6FD', '#64748B'], flashColor: '#F472B6', luster: 'faceted', note: '4mm diamond-cut bicone' },
+      { id: 'ab-bicone-6', name: 'AB Crystal Bicone 6mm', category: 'crystals', subType: 'faceted', shape: 'bicone', mm: 6, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#DDD6FE', '#64748B'], flashColor: '#38BDF8', luster: 'faceted', note: '6mm sparkling AB bicone' },
+      { id: 'ab-cube-6', name: 'AB Faceted Crystal Cube', category: 'crystals', subType: 'faceted', shape: 'cube', mm: 6, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#E0E7FF', '#94A3B8'], flashColor: '#2DD4BF', luster: 'faceted', note: 'Geometric prism glass cube' },
+      { id: 'ab-teardrop-10', name: 'AB Faceted Crystal Teardrop', category: 'crystals', subType: 'faceted', shape: 'teardrop', mm: 10, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#E0F2FE', '#64748B'], flashColor: '#F472B6', luster: 'faceted', note: '10mm prism drop crystal' },
+      { id: 'faceted-amethyst-8', name: 'Faceted Violet Crystal', category: 'crystals', subType: 'faceted', shape: 'faceted', mm: 8, vibe: 'Dark/Moody', colors: ['#E9D5FF', '#9333EA', '#4C1D95'], luster: 'faceted', note: '64-facet Czech fire-polished' },
+      { id: 'faceted-emerald-8', name: 'Faceted Emerald Crystal', category: 'crystals', subType: 'faceted', shape: 'faceted', mm: 8, vibe: 'Earth', colors: ['#A7F3D0', '#059669', '#064E3B'], luster: 'faceted', note: 'Rich forest crystal cut' },
+      { id: 'faceted-ruby-8', name: 'Faceted Garnet-Ruby Glass', category: 'crystals', subType: 'faceted', shape: 'faceted', mm: 8, vibe: 'Dark/Moody', colors: ['#FDA4AF', '#E11D48', '#881337'], luster: 'faceted', note: 'Deep crimson faceted crystal' },
+      { id: 'oil-slick-rainbow-6', name: 'Dark Rainbow Oil-Slick 6mm', category: 'crystals', subType: 'metallic', shape: 'round', mm: 6, vibe: 'AB/Iridescent', colors: ['#38BDF8', '#1E1B4B', '#09090B'], flashColor: '#EC4899', luster: 'glossy', note: 'Iridescent obsidian pearlized' },
+      { id: 'oil-slick-rainbow-8', name: 'Dark Rainbow Oil-Slick 8mm', category: 'crystals', subType: 'metallic', shape: 'round', mm: 8, vibe: 'AB/Iridescent', colors: ['#2DD4BF', '#312E81', '#09090B'], flashColor: '#F59E0B', luster: 'glossy', note: 'Peacock holographic metallic' },
+      { id: 'iridescent-pastel-mix-6', name: 'Iridescent Pastel Pearlized', category: 'crystals', subType: 'pearl', shape: 'round', mm: 6, vibe: 'Pastel', colors: ['#FFFFFF', '#F5D0FE', '#A5F3FC'], flashColor: '#FDE047', luster: 'pearly', note: '25-color rainbow shimmer pearl' },
+      { id: 'ombre-red-yellow-6', name: 'Sunset Red-Yellow Ombre', category: 'crystals', subType: 'stone', shape: 'round', mm: 6, vibe: 'Pastel', colors: ['#FEF08A', '#FB7185', '#E11D48'], dualTone: '#FACC15', luster: 'pearly', note: 'Two-tone citrus-berry gradient' },
+      { id: 'acrylic-core-orb-8', name: 'Clear-Shell Rainbow Core Orb', category: 'crystals', subType: 'coreOrb', shape: 'round', mm: 8, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#0F172A', '#38BDF8'], flashColor: '#F472B6', luster: 'glossy', note: 'Clear acrylic shell over dark prism' },
+
+      // Clay Pavé & Disco Rhinestone Balls (8mm–10mm)
+      { id: 'pave-champagne-10', name: 'Champagne Rose-Gold Disco Ball', category: 'crystals', subType: 'paveBall', shape: 'round', mm: 10, vibe: 'Gold', colors: ['#FFF7ED', '#E7C697', '#9A7B4F'], paveColor: '#FFFBEB', luster: 'faceted', note: '10mm clay rhinestone pavé sphere' },
+      { id: 'pave-white-ab-10', name: 'White AB Disco Crystal Ball', category: 'crystals', subType: 'paveBall', shape: 'round', mm: 10, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#E2E8F0', '#94A3B8'], paveColor: '#E0F2FE', flashColor: '#F472B6', luster: 'faceted', note: '10mm iridescent crystal pavé ball' },
+      { id: 'pave-silver-8', name: 'Silver Zirconia Pavé Ball', category: 'crystals', subType: 'paveBall', shape: 'round', mm: 8, vibe: 'Silver', colors: ['#F8FAFC', '#CBD5E1', '#475569'], paveColor: '#FFFFFF', luster: 'faceted', note: '8mm micro-pavé disco sphere' },
+      { id: 'pave-pink-8', name: 'Bubblegum Pink Rhinestone Ball', category: 'crystals', subType: 'paveBall', shape: 'round', mm: 8, vibe: 'Pastel', colors: ['#FCE7F3', '#F472B6', '#BE185D'], paveColor: '#FFF1F2', luster: 'faceted', note: '8mm pink clay crystal sphere' },
+      { id: 'pave-black-8', name: 'Jet Black Rhinestone Ball', category: 'crystals', subType: 'paveBall', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#52525B', '#18181B', '#09090B'], paveColor: '#E2E8F0', luster: 'faceted', note: '8mm noir crystal pavé sphere' },
+      { id: 'euro-rhinestone-core-10', name: 'European Large-Hole Charm Bead', category: 'crystals', subType: 'euroCharm', shape: 'rondelle', mm: 6, diameterMm: 11, vibe: 'AB/Iridescent', metal: 'silver', colors: ['#38BDF8', '#6366F1', '#1E1B4B'], pave: true, note: 'Silver core lampwork & crystal bead' },
+      { id: 'euro-lampwork-rose-10', name: 'European Floral Glass Rondelle', category: 'crystals', subType: 'euroCharm', shape: 'rondelle', mm: 6, diameterMm: 11, vibe: 'Pastel', metal: 'silver', colors: ['#FFF1F2', '#FB7185', '#9F1239'], floral: true, note: 'Large-hole Murano floral bead' },
+
+      // -----------------------------------------------------------------------
+      // B. GEMSTONES, PORCELAIN, MARBLE, PEARLS & SILICONE (32 items)
+      // -----------------------------------------------------------------------
+      { id: 'porcelain-violet-floral-8', name: 'Vintage Violet Porcelain', category: 'gemstones', subType: 'porcelain', shape: 'round', mm: 8, vibe: 'Pastel', colors: ['#FFFFFF', '#F8FAFC', '#CBD5E1'], floralColor: '#7E22CE', luster: 'porcelain', note: 'White ceramic with purple roses' },
+      { id: 'porcelain-rose-floral-10', name: 'Antique Rose Porcelain 10mm', category: 'gemstones', subType: 'porcelain', shape: 'round', mm: 10, vibe: 'Pastel', colors: ['#FFFDF9', '#F5F0E6', '#D6CFC2'], floralColor: '#BE185D', luster: 'porcelain', note: 'Hand-printed botanical ceramic' },
+      { id: 'milky-gold-marble-8', name: 'Milky White & Gold Fleck Jade', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Gold', colors: ['#FFFDF9', '#F3ECE0', '#D6C7B2'], flecks: '#D4AF37', veining: '#C59B38', luster: 'glossy', note: 'Warm cream marble with gold leaf' },
+      { id: 'milky-gold-marble-10', name: 'Milky Gold-Leaf Sphere 10mm', category: 'gemstones', subType: 'stone', shape: 'round', mm: 10, vibe: 'Gold', colors: ['#FFFFFF', '#EFE6D5', '#CBB99D'], flecks: '#EAB308', veining: '#B8924A', luster: 'glossy', note: '10mm focal cream & gold bead' },
+      { id: 'lacquered-turquoise-gold-8', name: 'Gold-Veined Turquoise Lacquer', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Earth', colors: ['#67E8F9', '#0E7490', '#164E63'], veining: '#FACC15', flecks: '#EAB308', luster: 'glossy', note: 'Intricate kintsugi turquoise bead' },
+      { id: 'polka-dot-white-6', name: 'Frosted White Polka-Dot', category: 'gemstones', subType: 'polka', shape: 'round', mm: 6, vibe: 'Pastel', colors: ['#FFFFFF', '#F1F5F9', '#CBD5E1'], dotColor: '#FFFFFF', luster: 'matte', note: '6mm frosted glass with raised dots' },
+      { id: 'polka-dot-pink-6', name: 'Frosted Blush Polka-Dot', category: 'gemstones', subType: 'polka', shape: 'round', mm: 6, vibe: 'Pastel', colors: ['#FCE7F3', '#F9A8D4', '#DB2777'], dotColor: '#FFF1F2', luster: 'matte', note: 'Pastel pink dotted frosted bead' },
+      { id: 'polka-dot-lavender-6', name: 'Frosted Lavender Polka-Dot', category: 'gemstones', subType: 'polka', shape: 'round', mm: 6, vibe: 'Pastel', colors: ['#F3E8FF', '#D8B4FE', '#7E22CE'], dotColor: '#FAF5FF', luster: 'matte', note: 'Lilac dotted frosted glass' },
+      { id: 'polka-dot-aqua-6', name: 'Frosted Sky Polka-Dot', category: 'gemstones', subType: 'polka', shape: 'round', mm: 6, vibe: 'Pastel', colors: ['#E0F2FE', '#7DD3FC', '#0284C7'], dotColor: '#F0F9FF', luster: 'matte', note: 'Baby blue dotted frosted bead' },
+      { id: 'brushed-earth-6', name: 'Brushed Earth-Tone Jasper', category: 'gemstones', subType: 'stone', shape: 'round', mm: 6, vibe: 'Earth', colors: ['#E7E5E4', '#A8A29E', '#57534E'], veining: '#7C2D12', flecks: '#0F766E', luster: 'matte', note: 'Mottled terracotta & sage stone' },
+      { id: 'brushed-berry-earth-6', name: 'Brushed Plum-Ochre Stone', category: 'gemstones', subType: 'stone', shape: 'round', mm: 6, vibe: 'Earth', colors: ['#FBCFE8', '#9D174D', '#44403C'], veining: '#B45309', luster: 'matte', note: 'Artisan brushed mottled bead' },
+      { id: 'catseye-forest-8', name: "Matte Forest Green Cat's Eye", category: 'gemstones', subType: 'catseye', shape: 'round', mm: 8, vibe: 'Earth', colors: ['#6EE7B7', '#065F46', '#022C22'], luster: 'chatoyant', note: 'Velvety emerald fiber-optic glow' },
+      { id: 'catseye-champagne-8', name: "Smoky Champagne Cat's Eye", category: 'gemstones', subType: 'catseye', shape: 'round', mm: 8, vibe: 'Earth', colors: ['#F5F5F4', '#A8A29E', '#44403C'], luster: 'chatoyant', note: 'Silky taupe-pink chatoyancy' },
+      { id: 'catseye-rose-8', name: "Rose Blush Cat's Eye", category: 'gemstones', subType: 'catseye', shape: 'round', mm: 8, vibe: 'Pastel', colors: ['#FCE7F3', '#F472B6', '#BE185D'], luster: 'chatoyant', note: 'Luminous pink optical band' },
+      { id: 'silicone-coral-10', name: 'Velvet Coral Silicone 10mm', category: 'gemstones', subType: 'matte', shape: 'round', mm: 10, vibe: 'Pastel', colors: ['#FECDD3', '#FB7185', '#E11D48'], luster: 'matte', note: 'Soft-touch matte wristlet bead' },
+      { id: 'silicone-sage-10', name: 'Velvet Sage Silicone 10mm', category: 'gemstones', subType: 'matte', shape: 'round', mm: 10, vibe: 'Earth', colors: ['#DCFCE7', '#4ADE80', '#15803D'], luster: 'matte', note: 'Soft-touch sage keychain bead' },
+      { id: 'silicone-lilac-10', name: 'Velvet Lilac Silicone 10mm', category: 'gemstones', subType: 'matte', shape: 'round', mm: 10, vibe: 'Pastel', colors: ['#F3E8FF', '#C084FC', '#7E22CE'], luster: 'matte', note: 'Soft-touch pastel purple bead' },
+      { id: 'winter-teal-pearl-6', name: 'Glacier Teal Satin Pearl', category: 'gemstones', subType: 'pearl', shape: 'round', mm: 6, vibe: 'AB/Iridescent', colors: ['#CCFBF1', '#14B8A6', '#115E59'], luster: 'pearly', note: 'Winter turquoise luster pearl' },
+
+      // Classic Semi-Precious Gemstones & Pearls
+      { id: 'amethyst-8', name: 'Amethyst Crystal', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#C792EA', '#7E3AF2', '#3B0764'], luster: 'vitreous', note: 'Tranquility & Intuition' },
+      { id: 'amethyst-10', name: 'Chevron Amethyst 10mm', category: 'gemstones', subType: 'stone', shape: 'round', mm: 10, vibe: 'Dark/Moody', colors: ['#E9D5FF', '#6B21A8', '#2E1065'], banding: true, luster: 'waxy', note: 'Natural V-banded quartz' },
+      { id: 'rose-quartz-8', name: 'Rose Quartz', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Pastel', colors: ['#FFE4E6', '#F9A8D4', '#BE185D'], luster: 'vitreous', note: 'Unconditional Love' },
+      { id: 'labradorite-8', name: 'Labradorite', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#94A3B8', '#334155', '#0F172A'], flashColor: '#38BDF8', luster: 'schiller', note: 'Iridescent blue flash' },
+      { id: 'moonstone-8', name: 'Rainbow Moonstone', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'AB/Iridescent', colors: ['#FFFFFF', '#E2E8F0', '#94A3B8'], flashColor: '#60A5FA', luster: 'adularescence', note: 'Ethereal lunar glow' },
+      { id: 'obsidian-8', name: 'Black Obsidian', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#52525B', '#18181B', '#09090B'], luster: 'glossy', note: 'Volcanic grounding glass' },
+      { id: 'tigers-eye-8', name: "Tiger's Eye", category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Earth', colors: ['#FDE047', '#B45309', '#451A03'], banding: true, luster: 'chatoyant', note: 'Courage & Focus' },
+      { id: 'malachite-8', name: 'Banded Malachite', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Earth', colors: ['#6EE7B7', '#059669', '#022C22'], banding: true, luster: 'silky', note: 'Swirling emerald bands' },
+      { id: 'lapis-8', name: 'Lapis Lazuli', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#60A5FA', '#1D4ED8', '#172554'], flecks: '#FACC15', luster: 'waxy', note: 'Royal blue with pyrite flecks' },
+      { id: 'aquamarine-8', name: 'Aquamarine', category: 'gemstones', subType: 'stone', shape: 'round', mm: 8, vibe: 'Pastel', colors: ['#E0F2FE', '#38BDF8', '#0369A1'], luster: 'vitreous', note: 'Serene sea-mist beryl' },
+      { id: 'pearl-8', name: 'Freshwater Pearl 8mm', category: 'gemstones', subType: 'pearl', shape: 'round', mm: 8, vibe: 'Pastel', colors: ['#FFFFFF', '#FAF5EE', '#D6CFC2'], flashColor: '#FDE68A', luster: 'pearly', note: 'Creamy nacre iridescence' },
+      { id: 'pearl-6', name: 'Seed Pearl 6mm', category: 'gemstones', subType: 'pearl', shape: 'round', mm: 6, vibe: 'Pastel', colors: ['#FFFFFF', '#F5F0E6', '#CFC7B8'], luster: 'pearly', note: 'Classic 6mm bridal pearl' },
+      { id: 'tahitian-pearl-10', name: 'Peacock Tahitian Pearl', category: 'gemstones', subType: 'pearl', shape: 'round', mm: 10, vibe: 'Dark/Moody', colors: ['#64748B', '#1E293B', '#090D16'], flashColor: '#2DD4BF', luster: 'pearly', note: 'Dark pearl with teal overtone' },
+      { id: 'sandalwood-8', name: 'Sacred Sandalwood', category: 'gemstones', subType: 'wood', shape: 'round', mm: 8, vibe: 'Earth', colors: ['#D6A276', '#9A6338', '#5C3418'], woodGrain: true, luster: 'matte', note: 'Aromatic mala wood bead' },
+      { id: 'lava-stone-8', name: 'Porous Lava Stone', category: 'gemstones', subType: 'lava', shape: 'round', mm: 8, vibe: 'Dark/Moody', colors: ['#44403C', '#292524', '#1C1917'], porous: true, luster: 'matte', note: 'Essential oil diffuser basalt' },
+
+      // -----------------------------------------------------------------------
+      // C. SHAPED & NOVELTY BEADS (CROSSES, TEARDROPS, Y2K STARS/BOWS/HEARTS) (22 items)
+      // -----------------------------------------------------------------------
+      { id: 'cross-bead-white', name: 'White Acrylic Cross Bead', category: 'novelty', subType: 'shapedBead', shape: 'crossBead', mm: 10, diameterMm: 12, vibe: 'Pastel', colors: ['#FFFFFF', '#F1F5F9', '#CBD5E1'], luster: 'glossy', note: '12×15mm rosary & bracelet cross' },
+      { id: 'cross-bead-mint', name: 'Mint Turquoise Cross Bead', category: 'novelty', subType: 'shapedBead', shape: 'crossBead', mm: 10, diameterMm: 12, vibe: 'Pastel', colors: ['#99F6E4', '#2DD4BF', '#0F766E'], luster: 'glossy', note: 'Seafoam pastel cross bead' },
+      { id: 'cross-bead-pink', name: 'Pastel Pink Cross Bead', category: 'novelty', subType: 'shapedBead', shape: 'crossBead', mm: 10, diameterMm: 12, vibe: 'Pastel', colors: ['#FCE7F3', '#F472B6', '#BE185D'], luster: 'glossy', note: 'Bubblegum acrylic cross bead' },
+      { id: 'cross-bead-lavender', name: 'Lilac Purple Cross Bead', category: 'novelty', subType: 'shapedBead', shape: 'crossBead', mm: 10, diameterMm: 12, vibe: 'Pastel', colors: ['#F3E8FF', '#C084FC', '#7E22CE'], luster: 'glossy', note: 'Soft lavender cross bead' },
+      { id: 'cross-bead-burgundy', name: 'Burgundy Wine Cross Bead', category: 'novelty', subType: 'shapedBead', shape: 'crossBead', mm: 10, diameterMm: 12, vibe: 'Dark/Moody', colors: ['#FDA4AF', '#9F1239', '#4C0519'], luster: 'glossy', note: 'Translucent ruby-wine cross' },
+      { id: 'cross-bead-black', name: 'Obsidian Black Cross Bead', category: 'novelty', subType: 'shapedBead', shape: 'crossBead', mm: 10, diameterMm: 12, vibe: 'Dark/Moody', colors: ['#52525B', '#18181B', '#09090B'], luster: 'glossy', note: 'Sleek gothic black cross bead' },
+
+      // Metallic Teardrop Beads (from screenshot 9783)
+      { id: 'teardrop-cobalt-8', name: 'Cobalt Metallic Teardrop', category: 'novelty', subType: 'shapedBead', shape: 'teardropBead', mm: 8, diameterMm: 9, vibe: 'Dark/Moody', colors: ['#93C5FD', '#1D4ED8', '#172554'], luster: 'glossy', note: 'Lustrous royal blue drop bead' },
+      { id: 'teardrop-crimson-8', name: 'Crimson Metallic Teardrop', category: 'novelty', subType: 'shapedBead', shape: 'teardropBead', mm: 8, diameterMm: 9, vibe: 'Dark/Moody', colors: ['#FCA5A5', '#DC2626', '#7F1D1D'], luster: 'glossy', note: 'Ruby metallic teardrop bead' },
+      { id: 'teardrop-emerald-8', name: 'Emerald Metallic Teardrop', category: 'novelty', subType: 'shapedBead', shape: 'teardropBead', mm: 8, diameterMm: 9, vibe: 'Earth', colors: ['#6EE7B7', '#059669', '#064E3B'], luster: 'glossy', note: 'Forest jewel teardrop bead' },
+      { id: 'teardrop-violet-8', name: 'Amethyst Metallic Teardrop', category: 'novelty', subType: 'shapedBead', shape: 'teardropBead', mm: 8, diameterMm: 9, vibe: 'Dark/Moody', colors: ['#E9D5FF', '#7E22CE', '#3B0764'], luster: 'glossy', note: 'Royal purple teardrop bead' },
+      { id: 'teardrop-bronze-8', name: 'Antique Bronze Teardrop', category: 'novelty', subType: 'shapedBead', shape: 'teardropBead', mm: 8, diameterMm: 9, vibe: 'Gold', colors: ['#FDE68A', '#B45309', '#451A03'], luster: 'glossy', note: 'Warm gold-bronze drop bead' },
+
+      // Y2K / Kandi Translucent Pastel Stars, Butterflies, Flowers, Hearts & Bows (from screenshot 9784)
+      { id: 'y2k-star-yellow', name: 'Sunbeam Jelly Star Bead', category: 'novelty', subType: 'shapedBead', shape: 'starBead', mm: 10, diameterMm: 11, vibe: 'Pastel', colors: ['#FEF9C3', '#FACC15', '#CA8A04'], luster: 'glossy', note: 'Translucent Y2K star bead' },
+      { id: 'y2k-star-sky', name: 'Dreamy Sky Jelly Star', category: 'novelty', subType: 'shapedBead', shape: 'starBead', mm: 10, diameterMm: 11, vibe: 'Pastel', colors: ['#E0F2FE', '#38BDF8', '#0284C7'], luster: 'glossy', note: 'Translucent pastel blue star' },
+      { id: 'y2k-butterfly-pink', name: 'Sakura Jelly Butterfly', category: 'novelty', subType: 'shapedBead', shape: 'butterflyBead', mm: 10, diameterMm: 13, vibe: 'Pastel', colors: ['#FCE7F3', '#F472B6', '#DB2777'], luster: 'glossy', note: 'Translucent pink butterfly bead' },
+      { id: 'y2k-butterfly-lavender', name: 'Fairy Lilac Butterfly', category: 'novelty', subType: 'shapedBead', shape: 'butterflyBead', mm: 10, diameterMm: 13, vibe: 'Pastel', colors: ['#F3E8FF', '#C084FC', '#7E22CE'], luster: 'glossy', note: 'Translucent violet butterfly' },
+      { id: 'y2k-bow-pink', name: 'Coquette Pastel Bow Bead', category: 'novelty', subType: 'shapedBead', shape: 'bowBead', mm: 10, diameterMm: 13, vibe: 'Pastel', colors: ['#FFE4E6', '#FB7185', '#E11D48'], luster: 'glossy', note: 'Ribbon bow keychain & charm bead' },
+      { id: 'y2k-bow-mint', name: 'Mint Cream Bow Bead', category: 'novelty', subType: 'shapedBead', shape: 'bowBead', mm: 10, diameterMm: 13, vibe: 'Pastel', colors: ['#CCFBF1', '#2DD4BF', '#0D9488'], luster: 'glossy', note: 'Pastel aqua ribbon bow bead' },
+      { id: 'y2k-flower-peach', name: 'Peach Blossom Flower Bead', category: 'novelty', subType: 'shapedBead', shape: 'flowerBead', mm: 10, diameterMm: 11, vibe: 'Pastel', colors: ['#FFEDD5', '#FB923C', '#EA580C'], luster: 'glossy', note: '5-petal translucent flower bead' },
+      { id: 'y2k-flower-lilac', name: 'Periwinkle Flower Bead', category: 'novelty', subType: 'shapedBead', shape: 'flowerBead', mm: 10, diameterMm: 11, vibe: 'Pastel', colors: ['#E0E7FF', '#818CF8', '#4F46E5'], luster: 'glossy', note: 'Pastel periwinkle daisy bead' },
+      { id: 'y2k-heart-rose', name: 'Candy Rose Jelly Heart', category: 'novelty', subType: 'shapedBead', shape: 'heartBead', mm: 9, diameterMm: 10, vibe: 'Pastel', colors: ['#FCE7F3', '#EC4899', '#9D174D'], luster: 'glossy', note: 'Sweet translucent heart bead' },
+      { id: 'y2k-heart-aqua', name: 'Glacier Aqua Jelly Heart', category: 'novelty', subType: 'shapedBead', shape: 'heartBead', mm: 9, diameterMm: 10, vibe: 'Pastel', colors: ['#CFFAFE', '#06B6D4', '#0E7490'], luster: 'glossy', note: 'Translucent cyan heart bead' },
+
+      // -----------------------------------------------------------------------
+      // D. ORNATE METAL SPACERS, FILIGREE CAPS & RHINESTONE RONDELLES (30 items)
+      // -----------------------------------------------------------------------
+      // Dot-Pattern & Hollow Filigree Flower Bead Caps (Screenshot 9785)
+      { id: 'cap-dot-flower-silver', name: 'Dot-Pattern Flower Cap (Silver)', category: 'spacers', subType: 'cap', shape: 'flowerCap', mm: 3.0, diameterMm: 8.5, vibe: 'Silver', metal: 'silver', antique: true, note: 'Antique Tibetan silver petal cap' },
+      { id: 'cap-dot-flower-gold', name: 'Dot-Pattern Flower Cap (Gold)', category: 'spacers', subType: 'cap', shape: 'flowerCap', mm: 3.0, diameterMm: 8.5, vibe: 'Gold', metal: 'gold', antique: true, note: 'Antique bronze-gold filigree cap' },
+      { id: 'cap-hollow-filigree-gold', name: 'Hollow Filigree End Cap (Gold)', category: 'spacers', subType: 'cap', shape: 'filigreeCap', mm: 3.2, diameterMm: 9.0, vibe: 'Gold', metal: 'gold', note: 'Openwork gold crown bead cap' },
+      { id: 'cap-hollow-filigree-silver', name: 'Hollow Filigree End Cap (Silver)', category: 'spacers', subType: 'cap', shape: 'filigreeCap', mm: 3.2, diameterMm: 9.0, vibe: 'Silver', metal: 'silver', note: 'Openwork sterling crown cap' },
+      { id: 'cap-hollow-filigree-rosegold', name: 'Hollow Filigree Cap (Rose Gold)', category: 'spacers', subType: 'cap', shape: 'filigreeCap', mm: 3.2, diameterMm: 9.0, vibe: 'Pastel', metal: 'rosegold', note: 'Blush rose-gold petal frame' },
+      { id: 'cap-hollow-filigree-black', name: 'Hollow Filigree Cap (Gunmetal)', category: 'spacers', subType: 'cap', shape: 'filigreeCap', mm: 3.2, diameterMm: 9.0, vibe: 'Dark/Moody', metal: 'gunmetal', note: 'Gothic black filigree bead cap' },
+
+      // Mini Leaf, Circular Wreath & Butterfly Spacers (Screenshot 9786)
+      { id: 'spacer-mini-leaf-silver', name: 'Mini Leaf Wreath Spacer (Silver)', category: 'spacers', subType: 'spacer', shape: 'leafWreath', mm: 2.8, diameterMm: 8.5, vibe: 'Silver', metal: 'silver', antique: true, note: 'Oxidized botanical leaf ring' },
+      { id: 'spacer-mini-leaf-gold', name: 'Ancient Gold Floral Wreath', category: 'spacers', subType: 'spacer', shape: 'leafWreath', mm: 2.8, diameterMm: 8.5, vibe: 'Gold', metal: 'gold', antique: true, note: 'Sculpted antique gold rose ring' },
+      { id: 'spacer-butterfly-gold', name: 'Antique Gold Butterfly Spacer', category: 'spacers', subType: 'spacer', shape: 'butterflySpacer', mm: 4.5, diameterMm: 10.5, vibe: 'Gold', metal: 'gold', antique: true, note: 'Ornate winged connector spacer' },
+      { id: 'spacer-butterfly-silver', name: 'Antique Silver Butterfly Spacer', category: 'spacers', subType: 'spacer', shape: 'butterflySpacer', mm: 4.5, diameterMm: 10.5, vibe: 'Silver', metal: 'silver', antique: true, note: 'Tibetan silver butterfly spacer' },
+      { id: 'spacer-pearl-ring-10', name: 'Hollow Pearl-Edged Ring 10mm', category: 'spacers', subType: 'spacer', shape: 'pearlRing', mm: 3.5, diameterMm: 10.0, vibe: 'Pastel', metal: 'silver', pearlRim: true, note: '10mm faux-pearl halo frame' },
+
+      // Twisted Rope, Fluted Barrel & Heishi Disc Spacers (Screenshots 9787 & 9788)
+      { id: 'spacer-twisted-rope-silver', name: 'Twisted Rope Ring (Silver)', category: 'spacers', subType: 'spacer', shape: 'twistedRope', mm: 2.5, diameterMm: 7.5, vibe: 'Silver', metal: 'silver', antique: true, note: 'Braided cable alloy spacer' },
+      { id: 'spacer-twisted-rope-gold', name: 'Twisted Rope Ring (Gold)', category: 'spacers', subType: 'spacer', shape: 'twistedRope', mm: 2.5, diameterMm: 7.5, vibe: 'Gold', metal: 'gold', antique: true, note: 'Braided antique gold ring' },
+      { id: 'spacer-fluted-barrel-gold', name: '2D Fluted Barrel Spacer (Gold)', category: 'spacers', subType: 'spacer', shape: 'ribbed', mm: 3.5, diameterMm: 7.5, vibe: 'Gold', metal: 'gold', note: 'Ribbed column brass spacer' },
+      { id: 'spacer-fluted-barrel-silver', name: '2D Fluted Barrel Spacer (Silver)', category: 'spacers', subType: 'spacer', shape: 'ribbed', mm: 3.5, diameterMm: 7.5, vibe: 'Silver', metal: 'silver', note: 'Ribbed column silver spacer' },
+      { id: 'gold-heishi-disc', name: '18k Gold Flat Heishi Disc', category: 'spacers', subType: 'spacer', shape: 'disc', mm: 1.8, diameterMm: 6.0, vibe: 'Gold', metal: 'gold', note: 'Sleek 6mm flat brass disc' },
+      { id: 'rosegold-heishi-disc', name: 'Rose Gold Flat Heishi Disc', category: 'spacers', subType: 'spacer', shape: 'disc', mm: 1.8, diameterMm: 6.0, vibe: 'Pastel', metal: 'rosegold', note: 'Warm blush metal wafer' },
+      { id: 'silver-heishi-disc', name: 'Sterling Flat Heishi Disc', category: 'spacers', subType: 'spacer', shape: 'disc', mm: 1.8, diameterMm: 6.0, vibe: 'Silver', metal: 'silver', note: 'Minimalist silver wafer' },
+      { id: 'ccb-star-gold', name: 'CCB Gold Star Spacer', category: 'spacers', subType: 'spacer', shape: 'starSpacer', mm: 2.5, diameterMm: 7.0, vibe: 'Gold', metal: 'gold', note: 'Metallic 5-point star spacer' },
+      { id: 'ccb-heart-rosegold', name: 'CCB Rose-Gold Heart Spacer', category: 'spacers', subType: 'spacer', shape: 'heartSpacer', mm: 2.5, diameterMm: 7.0, vibe: 'Pastel', metal: 'rosegold', note: 'Metallic puffed heart spacer' },
+      { id: 'curved-noodle-gold', name: 'Curved Tube Noodle (Gold)', category: 'spacers', subType: 'spacer', shape: 'tube', mm: 12.0, diameterMm: 3.2, vibe: 'Gold', metal: 'gold', note: 'Sleek 12mm gold bar tube' },
+      { id: 'curved-noodle-silver', name: 'Curved Tube Noodle (Silver)', category: 'spacers', subType: 'spacer', shape: 'tube', mm: 12.0, diameterMm: 3.2, vibe: 'Silver', metal: 'silver', note: 'Sleek 12mm sterling bar tube' },
+
+      // Multi-Color Crystal & AB Rhinestone Rondelle Spacers (Screenshots 9787 & 9788)
+      { id: 'zirconia-rondelle-gold', name: 'Gold Clear Zirconia Rondelle', category: 'spacers', subType: 'spacer', shape: 'rondelle', mm: 2.5, diameterMm: 7.5, vibe: 'Gold', metal: 'gold', pave: true, crystalColor: '#FFFFFF', note: 'Micro-pavé clear crystal ring' },
+      { id: 'zirconia-rondelle-silver', name: 'Silver Clear Zirconia Rondelle', category: 'spacers', subType: 'spacer', shape: 'rondelle', mm: 2.2, diameterMm: 7.5, vibe: 'Silver', metal: 'silver', pave: true, crystalColor: '#FFFFFF', note: 'Sterling pavé crystal ring' },
+      { id: 'ab-crystal-rondelle-silver', name: 'AB Rainbow Crystal Rondelle', category: 'spacers', subType: 'spacer', shape: 'rondelle', mm: 3.0, diameterMm: 8.0, vibe: 'AB/Iridescent', metal: 'silver', pave: true, crystalColor: '#38BDF8', flashColor: '#F472B6', note: 'Iridescent prism crystal spacer' },
+      { id: 'ruby-crystal-rondelle', name: 'Ruby Rhinestone Rondelle', category: 'spacers', subType: 'spacer', shape: 'rondelle', mm: 2.5, diameterMm: 7.5, vibe: 'Gold', metal: 'gold', pave: true, crystalColor: '#F43F5E', note: 'Crimson crystal & gold spacer' },
+      { id: 'sapphire-crystal-rondelle', name: 'Sapphire Rhinestone Rondelle', category: 'spacers', subType: 'spacer', shape: 'rondelle', mm: 2.5, diameterMm: 7.5, vibe: 'Silver', metal: 'silver', pave: true, crystalColor: '#3B82F6', note: 'Royal blue crystal & silver spacer' },
+      { id: 'emerald-crystal-rondelle', name: 'Emerald Rhinestone Rondelle', category: 'spacers', subType: 'spacer', shape: 'rondelle', mm: 2.5, diameterMm: 7.5, vibe: 'Gold', metal: 'gold', pave: true, crystalColor: '#10B981', note: 'Forest green crystal & gold spacer' },
+      { id: 'pink-crystal-rondelle', name: 'Rose Rhinestone Rondelle', category: 'spacers', subType: 'spacer', shape: 'rondelle', mm: 2.5, diameterMm: 7.5, vibe: 'Pastel', metal: 'silver', pave: true, crystalColor: '#F472B6', note: 'Pink crystal & silver spacer' },
+      { id: 'bali-filigree-bead', name: 'Bali Filigree Silver Sphere', category: 'spacers', subType: 'metalBead', shape: 'round', mm: 6, vibe: 'Silver', metal: 'silver', filigree: true, note: 'Oxidized artisan silver bead' },
+
+      // -----------------------------------------------------------------------
+      // E. SEED BEADS (1.8mm–2mm MICRO & 4mm 6/0 SEMI-GOLDEN RIM) & BUGLE TUBES (18 items)
+      // -----------------------------------------------------------------------
+      // 1.8mm–2mm Micro Glass Seed Beads (Screenshot 9789)
+      { id: 'seed-2-gold-lined', name: '2mm Metallic Gold Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Gold', colors: ['#FEF08A', '#D4AF37', '#854D0E'], luster: 'glossy', note: '11/0 galvanized gold seed bead' },
+      { id: 'seed-2-silver-lined', name: '2mm Silver-Lined Crystal Seed', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Silver', colors: ['#FFFFFF', '#CBD5E1', '#64748B'], luster: 'glossy', note: '11/0 bright silver-lined glass' },
+      { id: 'seed-2-cream-pearl', name: '2mm Ivory Pearl Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Pastel', colors: ['#FFFFFF', '#FAF5EE', '#D6CFC2'], luster: 'pearly', note: '11/0 creamy Ceylon pearl seed' },
+      { id: 'seed-2-pastel-pink', name: '2mm Sakura Pink Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Pastel', colors: ['#FCE7F3', '#F472B6', '#BE185D'], luster: 'glossy', note: '11/0 pastel blush glass seed' },
+      { id: 'seed-2-aqua-mint', name: '2mm Seafoam Aqua Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Pastel', colors: ['#CCFBF1', '#2DD4BF', '#0F766E'], luster: 'glossy', note: '11/0 turquoise glass seed' },
+      { id: 'seed-2-cobalt', name: '2mm Cobalt Sapphire Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Dark/Moody', colors: ['#93C5FD', '#1D4ED8', '#172554'], luster: 'glossy', note: '11/0 deep ocean blue seed' },
+      { id: 'seed-2-amethyst', name: '2mm Royal Amethyst Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Dark/Moody', colors: ['#E9D5FF', '#7E22CE', '#3B0764'], luster: 'glossy', note: '11/0 transparent violet seed' },
+      { id: 'seed-2-emerald', name: '2mm Forest Emerald Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Earth', colors: ['#A7F3D0', '#059669', '#064E3B'], luster: 'glossy', note: '11/0 botanical green seed' },
+      { id: 'seed-2-coral-orange', name: '2mm Tangerine Coral Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Pastel', colors: ['#FED7AA', '#F97316', '#9A3412'], luster: 'glossy', note: '11/0 vibrant summer coral seed' },
+      { id: 'seed-2-jet-black', name: '2mm Jet Obsidian Seed Bead', category: 'seeds', subType: 'seed', shape: 'seed', mm: 2.0, diameterMm: 2.6, vibe: 'Dark/Moody', colors: ['#52525B', '#18181B', '#09090B'], luster: 'glossy', note: '11/0 opaque glossy black seed' },
+
+      // 4mm 6/0 Semi-Golden Rim / Picasso Earth-Tone Seed Beads (Screenshot 9789 middle-left)
+      { id: 'seed-6-0-olive-gold', name: '4mm 6/0 Gold-Rim Olive Seed', category: 'seeds', subType: 'goldRimSeed', shape: 'seed', mm: 4.0, diameterMm: 4.6, vibe: 'Earth', colors: ['#BEF264', '#4D7C0F', '#1A2E05'], rimColor: '#D4AF37', luster: 'glossy', note: 'Picasso sage with metallic gold rim' },
+      { id: 'seed-6-0-terracotta-gold', name: '4mm 6/0 Gold-Rim Terracotta', category: 'seeds', subType: 'goldRimSeed', shape: 'seed', mm: 4.0, diameterMm: 4.6, vibe: 'Earth', colors: ['#FECDD3', '#BE123C', '#4C0519'], rimColor: '#D4AF37', luster: 'glossy', note: 'Earthy rose-clay with gold rim' },
+      { id: 'seed-6-0-plum-gold', name: '4mm 6/0 Gold-Rim Dusty Plum', category: 'seeds', subType: 'goldRimSeed', shape: 'seed', mm: 4.0, diameterMm: 4.6, vibe: 'Dark/Moody', colors: ['#F5D0FE', '#86198F', '#4A044E'], rimColor: '#D4AF37', luster: 'glossy', note: 'Antique mauve with gold rim' },
+      { id: 'seed-6-0-slate-gold', name: '4mm 6/0 Gold-Rim Slate Blue', category: 'seeds', subType: 'goldRimSeed', shape: 'seed', mm: 4.0, diameterMm: 4.6, vibe: 'Earth', colors: ['#BAE6FD', '#0369A1', '#0C4A6E'], rimColor: '#D4AF37', luster: 'glossy', note: 'Denim Picasso glass with gold rim' },
+
+      // Iridescent Rainbow Bugle / Cylinder Tube Beads (Screenshot 9789 top-right)
+      { id: 'bugle-rainbow-pink', name: 'Iridescent Rose Bugle Tube 6mm', category: 'seeds', subType: 'bugle', shape: 'tube', mm: 6.0, diameterMm: 3.0, vibe: 'AB/Iridescent', colors: ['#FFF1F2', '#F472B6', '#9D174D'], flashColor: '#FDE047', luster: 'pearly', note: '6mm rainbow luster glass cylinder' },
+      { id: 'bugle-rainbow-aqua', name: 'Iridescent Aqua Bugle Tube 6mm', category: 'seeds', subType: 'bugle', shape: 'tube', mm: 6.0, diameterMm: 3.0, vibe: 'AB/Iridescent', colors: ['#ECFEFF', '#22D3EE', '#0E7490'], flashColor: '#F472B6', luster: 'pearly', note: '6mm mermaid luster glass cylinder' },
+      { id: 'bugle-rainbow-champagne', name: 'Iridescent Gold Bugle Tube 6mm', category: 'seeds', subType: 'bugle', shape: 'tube', mm: 6.0, diameterMm: 3.0, vibe: 'AB/Iridescent', colors: ['#FEFCE8', '#FACC15', '#A16207'], flashColor: '#38BDF8', luster: 'pearly', note: '6mm champagne rainbow glass tube' },
+      { id: 'bugle-rainbow-violet', name: 'Iridescent Lilac Bugle Tube 6mm', category: 'seeds', subType: 'bugle', shape: 'tube', mm: 6.0, diameterMm: 3.0, vibe: 'AB/Iridescent', colors: ['#FAF5FF', '#C084FC', '#6B21A8'], flashColor: '#2DD4BF', luster: 'pearly', note: '6mm prism lavender cylinder tube' },
+
+      // -----------------------------------------------------------------------
+      // F. CHARMS, PENDANTS & ROSARY HARDWARE (14 items)
+      // -----------------------------------------------------------------------
+      { id: 'serpent-cross-gold', name: 'Serpent Bound Cross', category: 'charms', subType: 'pendant', charmType: 'cross', mm: 10, dropHeight: 28, vibe: 'Gold', metal: 'gold', note: 'Sculpted 18k gold cross' },
+      { id: 'crescent-moon-silver', name: 'Celestial Crescent Moon', category: 'charms', subType: 'pendant', charmType: 'moon', mm: 8, dropHeight: 24, vibe: 'Silver', metal: 'silver', pave: true, note: 'Pavé zirconia lunar charm' },
+      { id: 'evil-eye-gold', name: 'Evil Eye Enamel', category: 'charms', subType: 'pendant', charmType: 'evileye', mm: 10, dropHeight: 20, vibe: 'AB/Iridescent', metal: 'gold', enamel: '#0EA5E9', note: 'Protective turquoise enamel' },
+      { id: 'hamsa-hand-gold', name: 'Hamsa Protection Hand', category: 'charms', subType: 'pendant', charmType: 'hamsa', mm: 10, dropHeight: 24, vibe: 'Gold', metal: 'gold', note: 'Filigree sacred hand charm' },
+      { id: 'lotus-flower-silver', name: 'Sacred Lotus Charm', category: 'charms', subType: 'pendant', charmType: 'lotus', mm: 10, dropHeight: 22, vibe: 'Silver', metal: 'silver', note: 'Blooming sterling lotus' },
+      { id: 'starburst-medallion', name: 'North Star Medallion', category: 'charms', subType: 'pendant', charmType: 'starburst', mm: 12, dropHeight: 25, vibe: 'Gold', metal: 'gold', note: 'Engraved celestial coin' },
+      { id: 'sacred-heart-gold', name: 'Flaming Sacred Heart', category: 'charms', subType: 'pendant', charmType: 'heart', mm: 10, dropHeight: 24, vibe: 'Gold', metal: 'gold', note: 'Baroque devotional heart' },
+      { id: 'miraculous-medal-silver', name: 'Miraculous Medal Center', category: 'charms', subType: 'centerpiece', charmType: 'medal', mm: 12, dropHeight: 22, vibe: 'Silver', metal: 'silver', note: 'Classic 3-ring rosary junction' },
+      { id: 'miraculous-medal-gold', name: 'Gold Rosary Centerpiece', category: 'charms', subType: 'centerpiece', charmType: 'medal', mm: 12, dropHeight: 22, vibe: 'Gold', metal: 'gold', note: '18k gold oval medal junction' },
+      { id: 'ornate-crucifix-gold', name: 'Ornate Gold Crucifix', category: 'charms', subType: 'crucifix', charmType: 'crucifix', mm: 12, dropHeight: 34, vibe: 'Gold', metal: 'gold', note: 'Flared budded rosary cross' },
+      { id: 'ornate-crucifix-silver', name: 'Antique Silver Crucifix', category: 'charms', subType: 'crucifix', charmType: 'crucifix', mm: 12, dropHeight: 34, vibe: 'Silver', metal: 'silver', note: 'Detailed heirloom crucifix' },
+      { id: 'pearl-drop-charm', name: 'Baroque Pearl Drop', category: 'charms', subType: 'pendant', charmType: 'pearldrop', mm: 9, dropHeight: 22, vibe: 'Pastel', metal: 'gold', note: 'Dangling organic pearl' },
+      { id: 'silk-tassel-amethyst', name: 'Silk Tassel Drop', category: 'charms', subType: 'pendant', charmType: 'tassel', mm: 10, dropHeight: 32, vibe: 'Dark/Moody', metal: 'gold', tasselColor: '#7E3AF2', note: 'Hand-wrapped silk tassel' },
+      { id: 'silk-tassel-rose', name: 'Blush Silk Tassel', category: 'charms', subType: 'pendant', charmType: 'tassel', mm: 10, dropHeight: 32, vibe: 'Pastel', metal: 'gold', tasselColor: '#EC4899', note: 'Soft rosewood silk tassel' }
+    ];
+
+    const CATALOG_MAP = Object.fromEntries(CATALOG.map(item => [item.id, item]));
+
+    // =========================================================================
+    // 2. BASE STYLE CONFIGURATIONS & SIZING
+    // =========================================================================
+    const STYLE_CONFIGS = {
+      bracelet: {
+        label: 'Bracelet',
+        sizes: [
+          { id: '6.5', label: '6.5" (165mm) — Petite', mm: 165 },
+          { id: '7.0', label: '7.0" (178mm) — Standard', mm: 178 },
+          { id: '7.5', label: '7.5" (190mm) — Medium', mm: 190 },
+          { id: '8.0', label: '8.0" (203mm) — Large', mm: 203 },
+          { id: '8.5', label: '8.5" (216mm) — XL', mm: 216 }
+        ],
+        defaultSize: '7.0'
+      },
+      necklace: {
+        label: 'Necklace',
+        sizes: [
+          { id: '16', label: '16" (406mm) — Choker', mm: 406 },
+          { id: '18', label: '18" (457mm) — Princess', mm: 457 },
+          { id: '20', label: '20" (508mm) — Matinee', mm: 508 },
+          { id: '24', label: '24" (610mm) — Opera', mm: 610 }
+        ],
+        defaultSize: '18'
+      },
+      rosary: {
+        label: '5-Decade Rosary',
+        sizes: [
+          { id: 'standard', label: '5-Decade Traditional (59 Beads)', mm: 492 },
+          { id: 'compact', label: '5-Decade Pocket (6mm Scale)', mm: 380 }
+        ],
+        defaultSize: 'standard'
+      },
+      keychain: {
+        label: 'Keychain / Bag Charm',
+        sizes: [
+          { id: '4.0', label: '4.0" (102mm) — Compact', mm: 102 },
+          { id: '5.0', label: '5.0" (127mm) — Standard', mm: 127 },
+          { id: '6.0', label: '6.0" (152mm) — Wristlet Drop', mm: 152 }
+        ],
+        defaultSize: '5.0'
+      }
+    };
+
+    const WIRE_STYLES = {
+      silk: { stroke: '#CFC8BA', highlight: '#EAE5DC', width: 2.5 },
+      gold: { stroke: '#C59B38', highlight: '#F6E299', width: 2.6 },
+      silver: { stroke: '#9DA5AE', highlight: '#E5E9EE', width: 2.6 },
+      bronze: { stroke: '#6E5332', highlight: '#A8865A', width: 2.6 },
+      obsidian: { stroke: '#292726', highlight: '#57534E', width: 2.8 }
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE & UNDO/REDO ENGINE
+    // =========================================================================
+    const state = {
+      title: 'Celestial Amethyst Design #1',
+      style: 'bracelet', // bracelet | necklace | rosary | keychain
+      sizeId: '7.0',
+      wire: 'silk',
+      zoom: 1.0,
+      symmetry: false,
+
+      // Linear strand items for bracelet, necklace, keychain: Array of { uid, itemId }
+      strand: [],
+
+      // Structured Rosary state
+      rosary: {
+        hailMaryId: 'amethyst-8',
+        ourFatherId: 'pearl-10-override', // resolved below
+        spacerId: 'gold-daisy-spacer',
+        useSpacers: true,
+        centerpieceId: 'miraculous-medal-gold',
+        crucifixId: 'ornate-crucifix-gold',
+        activeZone: 'hailMary' // hailMary | ourFather | centerpiece | crucifix
+      },
+
+      // Selection & Dragging
+      selectedUid: null,
+      draggingUid: null,
+      dragHoverIndex: -1,
+      replaceMode: false,
+
+      // Library filters
+      activeCategory: 'all',
+      activeVibe: 'all',
+      sizeFilter: 'all',
+      searchQuery: '',
+
+      // History stacks
+      undoStack: [],
+      redoStack: []
+    };
+
+    // Ensure valid default rosary Our Father bead
+    state.rosary.ourFatherId = 'tahitian-pearl-10';
+
+    let uidCounter = 1;
+    function nextUid() {
+      return 'b_' + (uidCounter++);
+    }
+
+    function snapshotState() {
+      return JSON.stringify({
+        style: state.style,
+        sizeId: state.sizeId,
+        wire: state.wire,
+        strand: state.strand,
+        rosary: state.rosary
+      });
+    }
+
+    function pushUndo() {
+      state.undoStack.push(snapshotState());
+      if (state.undoStack.length > 40) state.undoStack.shift();
+      state.redoStack = [];
+      updateUndoRedoButtons();
+      triggerSaveIndicator();
+    }
+
+    function undo() {
+      if (!state.undoStack.length) return;
+      state.redoStack.push(snapshotState());
+      const prev = JSON.parse(state.undoStack.pop());
+      restoreSnapshot(prev);
+      updateUndoRedoButtons();
+    }
+
+    function redo() {
+      if (!state.redoStack.length) return;
+      state.undoStack.push(snapshotState());
+      const next = JSON.parse(state.redoStack.pop());
+      restoreSnapshot(next);
+      updateUndoRedoButtons();
+    }
+
+    function restoreSnapshot(snap) {
+      state.style = snap.style;
+      state.sizeId = snap.sizeId;
+      state.wire = snap.wire;
+      state.strand = snap.strand;
+      state.rosary = snap.rosary;
+      syncStyleUI();
+      updateTelemetry();
+      renderCanvas();
+    }
+
+    function updateUndoRedoButtons() {
+      const undoBtn = document.getElementById('undoBtn');
+      const redoBtn = document.getElementById('redoBtn');
+      if (undoBtn) undoBtn.disabled = state.undoStack.length === 0;
+      if (redoBtn) redoBtn.disabled = state.redoStack.length === 0;
+    }
+
+    let saveIndicatorTimer = null;
+    function triggerSaveIndicator() {
+      const badge = document.getElementById('saveBadge');
+      if (!badge) return;
+      badge.textContent = 'Saving...';
+      clearTimeout(saveIndicatorTimer);
+      saveIndicatorTimer = setTimeout(() => {
+        badge.textContent = 'Saved';
+      }, 450);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('studioToast');
+      const text = document.getElementById('studioToastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL CANVAS RENDERER (METALS, STONES, SPACERS, CHARMS, SEEDS)
+    // =========================================================================
+    const METAL_PALETTES = {
+      gold: { light: '#FFF3C4', mid: '#D4AF37', dark: '#9A741C', rim: '#61460C' },
+      silver: { light: '#FFFFFF', mid: '#CBD5E1', dark: '#7C8594', rim: '#475569' },
+      rosegold: { light: '#FFE4E6', mid: '#E09F87', dark: '#A6634B', rim: '#6E3B29' },
+      gunmetal: { light: '#94A3B8', mid: '#475569', dark: '#1E293B', rim: '#090D16' }
+    };
+
+    function drawCatalogPiece(ctx, item, x, y, pxPerMm, angleRad = 0, isSelected = false) {
+      if (!item) return;
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Selection halo ring
+      if (isSelected) {
+        const haloR = Math.max(14, ((item.diameterMm || item.mm) * pxPerMm) * 0.65);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+        ctx.strokeStyle = '#B8924A';
+        ctx.lineWidth = 2.2;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Soft physical drop shadow on studio mat
+      ctx.shadowColor = 'rgba(36, 34, 32, 0.22)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 1.2;
+      ctx.shadowOffsetY = 2;
+
+      if (item.subType === 'spacer' || item.subType === 'cap' || item.subType === 'euroCharm') {
+        ctx.rotate(angleRad);
+        drawSpacerOrCap(ctx, item, pxPerMm);
+      } else if (item.subType === 'pendant' || item.subType === 'centerpiece' || item.subType === 'crucifix') {
+        // Charms hang vertically or follow gentle angle
+        ctx.rotate(angleRad);
+        drawCharmOrHardware(ctx, item, pxPerMm);
+      } else if (item.subType === 'shapedBead') {
+        ctx.rotate(angleRad);
+        drawShapedNoveltyBead(ctx, item, pxPerMm);
+      } else if (item.subType === 'seed' || item.subType === 'goldRimSeed' || item.subType === 'bugle') {
+        ctx.rotate(angleRad);
+        drawSeedOrBugleBead(ctx, item, pxPerMm);
+      } else {
+        // Spherical / Faceted / Pavé Ball / Metal Bead
+        ctx.rotate(angleRad);
+        drawRoundOrFacetedBead(ctx, item, pxPerMm);
+      }
+
+      ctx.restore();
+    }
+
+    function drawRoundOrFacetedBead(ctx, item, pxPerMm) {
+      const r = Math.max(5, (item.mm * pxPerMm) / 2);
+
+      // 0. Clay Pavé / Disco Rhinestone Sphere (8mm-10mm)
+      if (item.subType === 'paveBall') {
+        const [cLight, cMid, cDark] = item.colors;
+        const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+        grad.addColorStop(0, cLight);
+        grad.addColorStop(0.6, cMid);
+        grad.addColorStop(1, cDark);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.shadowColor = 'transparent';
+        const rings = [0, 0.38, 0.72, 0.92];
+        const counts = [1, 7, 13, 18];
+        rings.forEach((radFrac, rIdx) => {
+          const cnt = counts[rIdx];
+          for (let i = 0; i < cnt; i++) {
+            const a = (i * Math.PI * 2) / cnt + rIdx * 0.4;
+            const cx = Math.cos(a) * r * radFrac;
+            const cy = Math.sin(a) * r * radFrac;
+            const cr = Math.max(1.3, r * 0.155);
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+            ctx.fillStyle = item.paveColor || '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.35)';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+
+            // Specular pinpoint on crystal
+            ctx.beginPath();
+            ctx.arc(cx - cr * 0.25, cy - cr * 0.25, cr * 0.35, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+          }
+        });
+        return;
+      }
+
+      // 0b. Clear-Shell Rainbow Core Orb
+      if (item.subType === 'coreOrb') {
+        // Outer clear acrylic shell
+        const shellGrad = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
+        shellGrad.addColorStop(0, 'rgba(255,255,255,0.95)');
+        shellGrad.addColorStop(0.75, 'rgba(226,232,240,0.45)');
+        shellGrad.addColorStop(1, 'rgba(148,163,184,0.85)');
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = shellGrad;
+        ctx.fill();
+
+        // Inner dark iridescent core
+        ctx.shadowColor = 'transparent';
+        const coreR = r * 0.62;
+        const coreGrad = ctx.createRadialGradient(-coreR * 0.3, -coreR * 0.3, 0, 0, 0, coreR);
+        coreGrad.addColorStop(0, item.flashColor || '#F472B6');
+        coreGrad.addColorStop(0.5, item.colors[2] || '#38BDF8');
+        coreGrad.addColorStop(1, '#09090B');
+        ctx.beginPath();
+        ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+        ctx.fillStyle = coreGrad;
+        ctx.fill();
+        return;
+      }
+
+      // 1. Metallic Sphere (Bali Filigree, Gold Stardust, Pavé Ball)
+      if (item.metal) {
+        const pal = METAL_PALETTES[item.metal] || METAL_PALETTES.gold;
+        const grad = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.08, 0, 0, r);
+        grad.addColorStop(0, pal.light);
+        grad.addColorStop(0.55, pal.mid);
+        grad.addColorStop(0.92, pal.dark);
+        grad.addColorStop(1, pal.rim);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Reset shadow for crisp surface engraving
+        ctx.shadowColor = 'transparent';
+
+        if (item.filigree) {
+          ctx.strokeStyle = pal.rim;
+          ctx.lineWidth = Math.max(0.8, r * 0.1);
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+          ctx.stroke();
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3;
+            ctx.beginPath();
+            ctx.arc(Math.cos(a) * r * 0.42, Math.sin(a) * r * 0.42, r * 0.22, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (item.stardust) {
+          ctx.fillStyle = '#FFFFFF';
+          for (let i = 0; i < 14; i++) {
+            const a = i * 2.39996;
+            const dist = r * 0.72 * Math.sqrt(i / 14);
+            ctx.beginPath();
+            ctx.arc(Math.cos(a) * dist, Math.sin(a) * dist, Math.max(0.6, r * 0.08), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (item.pave) {
+          // Pavé crystal ball
+          for (let i = 0; i < 16; i++) {
+            const a = i * 2.39996;
+            const dist = r * 0.72 * Math.sqrt(i / 16);
+            const cx = Math.cos(a) * dist;
+            const cy = Math.sin(a) * dist;
+            const cr = Math.max(1.2, r * 0.17);
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.strokeStyle = '#64748B';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+        return;
+      }
+
+      // 2. Gemstone / Pearl / Glass / Wood Sphere
+      const [cLight, cMid, cDark] = item.colors;
+      const grad = ctx.createRadialGradient(-r * 0.35, -r * 0.38, r * 0.05, r * 0.1, r * 0.1, r * 1.05);
+      grad.addColorStop(0, cLight);
+      grad.addColorStop(0.5, cMid);
+      grad.addColorStop(0.88, cDark);
+      grad.addColorStop(1, cMid); // Rim bounce light for translucency
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Clip inside sphere for internal geological textures
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.98, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.shadowColor = 'transparent';
+
+      // Dual-tone swirl (e.g. Deep Blue-Purple Galaxy, Black-Purple Crackle, Sunset Ombre)
+      if (item.dualTone) {
+        const dtGrad = ctx.createLinearGradient(-r, r, r, -r);
+        dtGrad.addColorStop(0, item.dualTone);
+        dtGrad.addColorStop(0.55, 'rgba(255,255,255,0)');
+        ctx.globalAlpha = 0.65;
+        ctx.fillStyle = dtGrad;
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+        ctx.globalAlpha = 1;
+      }
+
+      // Banding (Malachite, Tiger's Eye, Chevron Amethyst, Fluorite)
+      if (item.banding) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.lineWidth = Math.max(1.2, r * 0.16);
+        ctx.beginPath();
+        ctx.arc(-r * 0.2, r * 0.3, r * 0.85, -1.2, 0.8);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.lineWidth = Math.max(1, r * 0.14);
+        ctx.beginPath();
+        ctx.arc(r * 0.35, -r * 0.25, r * 0.75, 1.5, 3.6);
+        ctx.stroke();
+      }
+
+      // Crackle Glass Fractures (Multi-faceted internal ice web)
+      if (item.crackle) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+        ctx.lineWidth = Math.max(0.7, r * 0.065);
+        const webs = [
+          [[-0.65, -0.35], [-0.15, -0.05], [0.45, -0.45]],
+          [[-0.15, -0.05], [0.1, 0.25], [0.65, 0.15]],
+          [[0.1, 0.25], [-0.35, 0.65], [-0.7, 0.25]],
+          [[-0.2, -0.65], [0.25, -0.2], [0.4, 0.6]]
+        ];
+        webs.forEach(poly => {
+          ctx.beginPath();
+          poly.forEach(([px, py], idx) => {
+            if (idx === 0) ctx.moveTo(px * r, py * r);
+            else ctx.lineTo(px * r, py * r);
+          });
+          ctx.stroke();
+        });
+      }
+
+      // Vintage Porcelain Floral Print (White ceramic + delicate purple/rose blossoms & leaves)
+      if (item.subType === 'porcelain') {
+        const fCol = item.floralColor || '#7E22CE';
+        const blossoms = [[-0.32, -0.22, 0.28], [0.34, 0.24, 0.26], [0.18, -0.38, 0.2]];
+        blossoms.forEach(([bx, by, br]) => {
+          // Sage green leaf
+          ctx.fillStyle = 'rgba(77, 124, 15, 0.65)';
+          ctx.beginPath();
+          ctx.ellipse((bx + 0.14) * r, (by + 0.12) * r, br * r * 0.7, br * r * 0.32, 0.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Flower petals
+          ctx.fillStyle = fCol;
+          ctx.globalAlpha = 0.82;
+          for (let p = 0; p < 5; p++) {
+            const pa = (p * Math.PI * 2) / 5;
+            ctx.beginPath();
+            ctx.arc((bx + Math.cos(pa) * br * 0.45) * r, (by + Math.sin(pa) * br * 0.45) * r, br * r * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        });
+      }
+
+      // Frosted Polka-Dot Raised Beads (Screenshot 9779 top-right)
+      if (item.subType === 'polka') {
+        const dots = [
+          [-0.42, -0.32], [0.05, -0.48], [0.46, -0.24],
+          [-0.52, 0.18], [-0.08, 0.04], [0.38, 0.26],
+          [-0.18, 0.52], [0.24, 0.56]
+        ];
+        dots.forEach(([dx, dy]) => {
+          ctx.beginPath();
+          ctx.arc(dx * r, dy * r, Math.max(1.2, r * 0.14), 0, Math.PI * 2);
+          ctx.fillStyle = item.dotColor || 'rgba(255,255,255,0.92)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        });
+      }
+
+      // Lampwork Glass Flower Motif
+      if (item.floral) {
+        for (let p = 0; p < 5; p++) {
+          const pa = (p * Math.PI * 2) / 5;
+          ctx.beginPath();
+          ctx.arc(Math.cos(pa) * r * 0.32, Math.sin(pa) * r * 0.32, r * 0.22, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 241, 242, 0.88)';
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2);
+        ctx.fillStyle = '#FACC15';
+        ctx.fill();
+      }
+
+      // Sandalwood Grain
+      if (item.woodGrain) {
+        ctx.strokeStyle = 'rgba(67, 20, 7, 0.32)';
+        ctx.lineWidth = 0.9;
+        for (let g = -2; g <= 2; g++) {
+          ctx.beginPath();
+          ctx.moveTo(-r, g * r * 0.32);
+          ctx.quadraticCurveTo(0, g * r * 0.32 + r * 0.15, r, g * r * 0.32);
+          ctx.stroke();
+        }
+      }
+
+      // Porous Lava Stone Pits
+      if (item.porous) {
+        ctx.fillStyle = 'rgba(10, 10, 10, 0.55)';
+        const pits = [[-0.4, -0.3], [0.3, -0.35], [-0.2, 0.35], [0.35, 0.25], [0, -0.05], [-0.5, 0.1]];
+        pits.forEach(([px, py]) => {
+          ctx.beginPath();
+          ctx.arc(px * r, py * r, r * 0.11, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Faceted Cut Overlay (AB Crystal, Faceted Glass, Bicone, Cube, Teardrop)
+      if (item.shape === 'faceted' || item.shape === 'bicone' || item.shape === 'cube' || item.shape === 'teardrop') {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        const sides = item.shape === 'cube' ? 4 : 6;
+        for (let s = 0; s <= sides; s++) {
+          const sa = (s * Math.PI * 2) / sides + (item.shape === 'cube' ? Math.PI / 4 : 0);
+          const fx = Math.cos(sa) * r * 0.52;
+          const fy = Math.sin(sa) * r * 0.52;
+          if (s === 0) ctx.moveTo(fx, fy);
+          else ctx.lineTo(fx, fy);
+        }
+        for (let s = 0; s < sides; s++) {
+          const sa = (s * Math.PI * 2) / sides + (item.shape === 'cube' ? Math.PI / 4 : 0);
+          ctx.moveTo(Math.cos(sa) * r * 0.52, Math.sin(sa) * r * 0.52);
+          ctx.lineTo(Math.cos(sa) * r, Math.sin(sa) * r);
+        }
+        ctx.stroke();
+      }
+
+      // Specular Glossy Highlight (for non-matte beads)
+      if (item.luster !== 'matte') {
+        const specGrad = ctx.createRadialGradient(-r * 0.38, -r * 0.38, 0, -r * 0.38, -r * 0.38, r * 0.48);
+        specGrad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        specGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.35)');
+        specGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = specGrad;
+        ctx.beginPath();
+        ctx.arc(-r * 0.35, -r * 0.35, r * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Subtle rim stroke for crisp definition on light alabaster background
+      ctx.strokeStyle = 'rgba(36, 34, 32, 0.14)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.98, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    /**
+     * Renders shaped novelty beads (Crosses, Teardrops, Y2K Stars, Butterflies, Bows, Flowers, Hearts)
+     */
+    function drawShapedNoveltyBead(ctx, item, pxPerMm) {
+      const len = Math.max(12, item.mm * pxPerMm);
+      const wid = Math.max(12, (item.diameterMm || item.mm) * pxPerMm);
+      const [cLight, cMid, cDark] = item.colors;
+
+      const grad = ctx.createRadialGradient(-len * 0.2, -wid * 0.2, 1, 0, 0, Math.max(len, wid) * 0.65);
+      grad.addColorStop(0, cLight);
+      grad.addColorStop(0.55, cMid);
+      grad.addColorStop(1, cDark);
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(36, 34, 32, 0.22)';
+      ctx.lineWidth = 0.9;
+
+      const s = item.shape;
+      if (s === 'crossBead') {
+        const armW = len * 0.34;
+        const barW = wid * 0.34;
+        ctx.beginPath();
+        ctx.roundRect(-len / 2, -barW / 2, len, barW, 2.5);
+        ctx.roundRect(-armW / 2, -wid / 2, armW, wid, 2.5);
+        ctx.fill();
+        ctx.stroke();
+      } else if (s === 'teardropBead') {
+        ctx.beginPath();
+        ctx.moveTo(len / 2, 0);
+        ctx.bezierCurveTo(len * 0.1, -wid * 0.55, -len * 0.55, -wid * 0.45, -len * 0.5, 0);
+        ctx.bezierCurveTo(-len * 0.55, wid * 0.45, len * 0.1, wid * 0.55, len / 2, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (s === 'starBead') {
+        const outerR = Math.max(len, wid) * 0.54;
+        const innerR = outerR * 0.46;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / 5 - Math.PI / 2;
+          const px = Math.cos(a) * r;
+          const py = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (s === 'butterflyBead') {
+        const rx = len * 0.46;
+        const ry = wid * 0.48;
+        ctx.beginPath();
+        ctx.ellipse(-rx * 0.42, -ry * 0.42, rx * 0.55, ry * 0.42, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(rx * 0.42, -ry * 0.42, rx * 0.55, ry * 0.42, 0.35, 0, Math.PI * 2);
+        ctx.ellipse(-rx * 0.36, ry * 0.38, rx * 0.44, ry * 0.34, 0.35, 0, Math.PI * 2);
+        ctx.ellipse(rx * 0.36, ry * 0.38, rx * 0.44, ry * 0.34, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (s === 'bowBead') {
+        const rx = len * 0.48;
+        const ry = wid * 0.44;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-rx, -ry);
+        ctx.quadraticCurveTo(-rx * 1.15, 0, -rx, ry);
+        ctx.closePath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(rx, -ry);
+        ctx.quadraticCurveTo(rx * 1.15, 0, rx, ry);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.min(rx, ry) * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (s === 'flowerBead') {
+        const r = Math.max(len, wid) * 0.32;
+        for (let p = 0; p < 5; p++) {
+          const a = (p * Math.PI * 2) / 5;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72, r * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#FEF08A';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (s === 'heartBead') {
+        const hr = Math.max(len, wid) * 0.52;
+        ctx.beginPath();
+        ctx.moveTo(0, hr * 0.85);
+        ctx.bezierCurveTo(-hr * 1.1, hr * 0.1, -hr * 0.9, -hr * 0.75, 0, -hr * 0.25);
+        ctx.bezierCurveTo(hr * 0.9, -hr * 0.75, hr * 1.1, hr * 0.1, 0, hr * 0.85);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Glossy highlight dot
+      ctx.shadowColor = 'transparent';
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.beginPath();
+      ctx.arc(-len * 0.16, -wid * 0.16, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /**
+     * Renders 2mm micro seed beads, 4mm 6/0 gold-rim Picasso seed beads, and 6mm rainbow bugle tubes
+     */
+    function drawSeedOrBugleBead(ctx, item, pxPerMm) {
+      const thickness = Math.max(3.8, item.mm * pxPerMm);
+      const width = Math.max(5.5, (item.diameterMm || item.mm * 1.25) * pxPerMm);
+      const [cLight, cMid, cDark] = item.colors;
+
+      const grad = ctx.createLinearGradient(0, -width / 2, 0, width / 2);
+      grad.addColorStop(0, cDark);
+      grad.addColorStop(0.32, cLight);
+      grad.addColorStop(0.65, cMid);
+      grad.addColorStop(1, cDark);
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = item.rimColor || 'rgba(36, 34, 32, 0.24)';
+      ctx.lineWidth = item.subType === 'goldRimSeed' ? 1.35 : 0.65;
+
+      const rx = thickness / 2;
+      const ry = width / 2;
+      const corner = item.shape === 'tube' ? 1.5 : Math.min(rx, ry * 0.85);
+
+      ctx.beginPath();
+      ctx.roundRect(-rx, -ry, thickness, width, corner);
+      ctx.fill();
+      ctx.stroke();
+
+      // Iridescent sheen for rainbow bugle tubes
+      if (item.flashColor) {
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = item.flashColor;
+        ctx.globalAlpha = 0.35;
+        ctx.fillRect(-rx * 0.7, -ry * 0.35, thickness * 0.7, width * 0.35);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function drawSpacerOrCap(ctx, item, pxPerMm) {
+      // Orientation: tangent along strand is X-axis, perpendicular width is Y-axis
+      const thickness = Math.max(4, item.mm * pxPerMm);
+      const width = Math.max(11, (item.diameterMm || 6.5) * pxPerMm);
+      const pal = METAL_PALETTES[item.metal] || METAL_PALETTES.gold;
+
+      const grad = ctx.createLinearGradient(0, -width / 2, 0, width / 2);
+      grad.addColorStop(0, pal.dark);
+      grad.addColorStop(0.28, pal.light);
+      grad.addColorStop(0.55, pal.mid);
+      grad.addColorStop(0.85, pal.dark);
+      grad.addColorStop(1, pal.rim);
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = pal.rim;
+      ctx.lineWidth = 0.75;
+
+      if (item.subType === 'euroCharm') {
+        // Large-hole European lampwork / rhinestone core charm
+        const rx = thickness / 2;
+        const ry = width / 2;
+        // Metal core rims
+        ctx.beginPath();
+        ctx.roundRect(-rx, -ry, thickness, width, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Colored glass/crystal center band
+        if (item.colors) {
+          const [cl, cm, cd] = item.colors;
+          const cGrad = ctx.createLinearGradient(0, -ry * 0.85, 0, ry * 0.85);
+          cGrad.addColorStop(0, cd);
+          cGrad.addColorStop(0.4, cl);
+          cGrad.addColorStop(0.7, cm);
+          cGrad.addColorStop(1, cd);
+          ctx.fillStyle = cGrad;
+          ctx.fillRect(-rx * 0.68, -ry * 0.92, thickness * 0.68, width * 0.92);
+        }
+      } else if (item.shape === 'flowerCap' || item.shape === 'filigreeCap') {
+        // Ornate scalloped Tibetan / Hollow filigree bead cap
+        ctx.beginPath();
+        const petals = 5;
+        for (let i = 0; i <= petals; i++) {
+          const py = -width * 0.5 + (i * width) / petals;
+          const px = i % 2 === 0 ? thickness * 0.55 : -thickness * 0.35;
+          if (i === 0) ctx.moveTo(-thickness * 0.45, py);
+          else ctx.quadraticCurveTo(px, py - width / (petals * 2), i % 2 === 0 ? -thickness * 0.2 : thickness * 0.45, py);
+        }
+        ctx.lineTo(-thickness * 0.5, width * 0.5);
+        ctx.lineTo(-thickness * 0.5, -width * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (item.shape === 'leafWreath') {
+        // Botanical leaf wreath spacer
+        const lobes = 4;
+        for (let i = 0; i < lobes; i++) {
+          const ly = -width * 0.38 + (i * width * 0.76) / (lobes - 1);
+          ctx.beginPath();
+          ctx.ellipse(0, ly, thickness * 0.52, width * 0.16, 0.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      } else if (item.shape === 'butterflySpacer') {
+        // Winged butterfly connector spacer
+        ctx.beginPath();
+        ctx.ellipse(-thickness * 0.2, -width * 0.28, thickness * 0.42, width * 0.24, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(thickness * 0.2, -width * 0.28, thickness * 0.42, width * 0.24, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(-thickness * 0.2, width * 0.28, thickness * 0.38, width * 0.22, 0.3, 0, Math.PI * 2);
+        ctx.ellipse(thickness * 0.2, width * 0.28, thickness * 0.38, width * 0.22, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (item.shape === 'pearlRing') {
+        // Hollow pearl-edged halo spacer
+        const rx = thickness / 2;
+        const ry = width / 2;
+        ctx.beginPath();
+        ctx.roundRect(-rx, -ry, thickness, width, rx);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        const pearls = 5;
+        for (let i = 0; i < pearls; i++) {
+          const py = -ry * 0.76 + (i * ry * 1.52) / (pearls - 1);
+          ctx.beginPath();
+          ctx.arc(0, py, Math.max(1.5, thickness * 0.34), 0, Math.PI * 2);
+          ctx.fillStyle = '#FAF5EE';
+          ctx.fill();
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      } else if (item.shape === 'twistedRope') {
+        // Twisted rope cable spacer
+        const rx = thickness / 2;
+        const ry = width / 2;
+        ctx.beginPath();
+        ctx.roundRect(-rx, -ry, thickness, width, rx);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = pal.rim;
+        ctx.lineWidth = 0.8;
+        for (let y = -ry * 0.7; y <= ry * 0.7; y += ry * 0.35) {
+          ctx.beginPath();
+          ctx.moveTo(-rx * 0.8, y - 1.5);
+          ctx.lineTo(rx * 0.8, y + 1.5);
+          ctx.stroke();
+        }
+      } else if (item.shape === 'starSpacer' || item.shape === 'heartSpacer') {
+        const r = Math.max(thickness, width) * 0.52;
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.45;
+          const a = (i * Math.PI) / 5;
+          const px = Math.cos(a) * rad;
+          const py = Math.sin(a) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (item.shape === 'daisy' || item.shape === 'saucer') {
+        // Scalloped / bicone spacer profile
+        ctx.beginPath();
+        ctx.moveTo(-thickness * 0.35, -width * 0.5);
+        ctx.lineTo(thickness * 0.35, -width * 0.5);
+        ctx.lineTo(thickness * 0.55, 0);
+        ctx.lineTo(thickness * 0.35, width * 0.5);
+        ctx.lineTo(-thickness * 0.35, width * 0.5);
+        ctx.lineTo(-thickness * 0.55, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (item.shape === 'cap') {
+        // Curved bead cap
+        ctx.beginPath();
+        ctx.ellipse(0, 0, thickness * 0.55, width * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        // Rondelle / Heishi disc / Fluted barrel / Tube
+        const rx = thickness / 2;
+        const ry = width / 2;
+        ctx.beginPath();
+        ctx.roundRect(-rx, -ry, thickness, width, Math.min(rx, 2.5));
+        ctx.fill();
+        ctx.stroke();
+
+        if (item.shape === 'ribbed') {
+          ctx.shadowColor = 'transparent';
+          ctx.strokeStyle = pal.rim;
+          ctx.lineWidth = 0.75;
+          [-0.25, 0, 0.25].forEach(f => {
+            ctx.beginPath();
+            ctx.moveTo(thickness * f, -ry * 0.85);
+            ctx.lineTo(thickness * f, ry * 0.85);
+            ctx.stroke();
+          });
+        }
+      }
+
+      // Pavé crystals along spacer edge (Clear, AB Rainbow, Ruby, Sapphire, Emerald, Pink)
+      if (item.pave) {
+        ctx.shadowColor = 'transparent';
+        const stones = 4;
+        for (let i = 0; i < stones; i++) {
+          const sy = -width * 0.34 + (i * width * 0.68) / (stones - 1);
+          ctx.beginPath();
+          ctx.arc(0, sy, Math.max(1.3, thickness * 0.28), 0, Math.PI * 2);
+          ctx.fillStyle = (i % 2 === 1 && item.flashColor) ? item.flashColor : (item.crystalColor || '#FFFFFF');
+          ctx.fill();
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+
+    function drawCharmOrHardware(ctx, item, pxPerMm) {
+      const pal = METAL_PALETTES[item.metal] || METAL_PALETTES.gold;
+      const scale = Math.max(0.75, pxPerMm / 3.4);
+      ctx.scale(scale, scale);
+
+      // Top Jump Ring / Bail (centered near 0,0 where strand passes through)
+      ctx.strokeStyle = pal.mid;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 2, 4.2, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = pal.mid;
+      ctx.strokeStyle = pal.rim;
+      ctx.lineWidth = 1;
+
+      const t = item.charmType;
+      if (t === 'cross' || t === 'crucifix') {
+        // Ornate Cross / Crucifix hanging below bail
+        const h = t === 'crucifix' ? 34 : 28;
+        const w = t === 'crucifix' ? 22 : 18;
+        ctx.beginPath();
+        ctx.roundRect(-2.4, 6, 4.8, h, 1.5);
+        ctx.roundRect(-w / 2, 13, w, 4.5, 1.5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Trefoil / budded tips
+        [[0, 6], [0, 6 + h], [-w / 2, 15.2], [w / 2, 15.2]].forEach(([bx, by]) => {
+          ctx.beginPath();
+          ctx.arc(bx, by, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Inner highlight
+        ctx.fillStyle = pal.light;
+        ctx.fillRect(-0.8, 8, 1.6, h - 4);
+      } else if (t === 'moon') {
+        ctx.beginPath();
+        ctx.arc(0, 17, 10, -1.1, 1.4, false);
+        ctx.arc(4.5, 16, 8.2, 1.35, -1.05, true);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (t === 'evileye') {
+        // Almond gold bezel
+        ctx.beginPath();
+        ctx.moveTo(-12, 16);
+        ctx.quadraticCurveTo(0, 7, 12, 16);
+        ctx.quadraticCurveTo(0, 25, -12, 16);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Turquoise enamel
+        ctx.fillStyle = item.enamel || '#0EA5E9';
+        ctx.beginPath();
+        ctx.arc(0, 16, 5.2, 0, Math.PI * 2);
+        ctx.fill();
+        // White & dark pupil
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 16, 3.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath();
+        ctx.arc(0, 16, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'hamsa') {
+        ctx.beginPath();
+        ctx.roundRect(-7, 11, 14, 15, 5);
+        ctx.fill();
+        ctx.stroke();
+        // Fingers
+        [-5, -1.8, 1.8, 5].forEach((fx, idx) => {
+          const fh = idx === 1 || idx === 2 ? 7 : 5;
+          ctx.beginPath();
+          ctx.roundRect(fx - 1.3, 11 - fh, 2.6, fh + 2, 1.3);
+          ctx.fill();
+        });
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath();
+        ctx.arc(0, 18.5, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t === 'lotus') {
+        for (let a = -2; a <= 2; a++) {
+          ctx.save();
+          ctx.translate(0, 22);
+          ctx.rotate(a * 0.34);
+          ctx.beginPath();
+          ctx.ellipse(0, -7, 3.2, 7.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (t === 'starburst' || t === 'medal') {
+        ctx.beginPath();
+        if (t === 'medal') {
+          ctx.ellipse(0, 16, 8.5, 11, 0, 0, Math.PI * 2);
+        } else {
+          ctx.arc(0, 17, 10.5, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        // Engraved star / inner rim
+        ctx.strokeStyle = pal.light;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(0, 10);
+        ctx.lineTo(0, 24);
+        ctx.moveTo(-6, 17);
+        ctx.lineTo(6, 17);
+        ctx.stroke();
+      } else if (t === 'heart') {
+        ctx.beginPath();
+        ctx.moveTo(0, 25);
+        ctx.bezierCurveTo(-12, 17, -10, 8, 0, 13);
+        ctx.bezierCurveTo(10, 8, 12, 17, 0, 25);
+        ctx.fill();
+        ctx.stroke();
+      } else if (t === 'pearldrop') {
+        ctx.fillStyle = '#FAF5EE';
+        ctx.beginPath();
+        ctx.ellipse(0, 16, 6.2, 8.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#D6CFC2';
+        ctx.stroke();
+      } else if (t === 'tassel') {
+        // Gold cap
+        ctx.beginPath();
+        ctx.roundRect(-3.5, 6, 7, 5, 1.5);
+        ctx.fill();
+        // Silk threads
+        ctx.fillStyle = item.tasselColor || '#7E3AF2';
+        ctx.beginPath();
+        ctx.moveTo(-3.2, 11);
+        ctx.lineTo(3.2, 11);
+        ctx.lineTo(6.5, 32);
+        ctx.lineTo(-6.5, 32);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // Generate crisp DataURL thumbnail for Catalog Cards
+    const thumbCache = {};
+    function getItemThumbnail(item) {
+      if (thumbCache[item.id]) return thumbCache[item.id];
+      const c = document.createElement('canvas');
+      c.width = 96;
+      c.height = 96;
+      const ctx = c.getContext('2d');
+
+      // Scale preview appropriately so small 2mm spacers and large 12mm stones both read clearly
+      let previewPxPerMm = 5.4;
+      let cy = 48;
+      if (item.subType === 'spacer' || item.subType === 'cap' || item.subType === 'euroCharm') {
+        previewPxPerMm = 6.4;
+      } else if (item.subType === 'seed' || item.subType === 'goldRimSeed' || item.subType === 'bugle') {
+        previewPxPerMm = 9.2;
+      } else if (item.subType === 'shapedBead') {
+        previewPxPerMm = 4.6;
+      } else if (item.subType === 'pendant' || item.subType === 'centerpiece' || item.subType === 'crucifix') {
+        previewPxPerMm = 5.8;
+        cy = 24;
+      }
+
+      drawCatalogPiece(ctx, item, 48, cy, previewPxPerMm, 0, false);
+      thumbCache[item.id] = c.toDataURL();
+      return thumbCache[item.id];
+    }
+
+    // =========================================================================
+    // 5. GEOMETRY PATH ENGINE FOR BRACELET, NECKLACE, ROSARY & KEYCHAIN
+    // =========================================================================
+    let renderedHitTargets = []; // Stores { uid, x, y, r, index } for hit-testing
+
+    function getTargetMm() {
+      const cfg = STYLE_CONFIGS[state.style];
+      const found = cfg.sizes.find(s => s.id === state.sizeId) || cfg.sizes[0];
+      return found.mm;
+    }
+
+    function getCurrentStrandMm() {
+      if (state.style === 'rosary') {
+        const hm = CATALOG_MAP[state.rosary.hailMaryId];
+        const ofb = CATALOG_MAP[state.rosary.ourFatherId];
+        const sp = CATALOG_MAP[state.rosary.spacerId];
+        const spacerMm = state.rosary.useSpacers && sp ? sp.mm * 12 : 0;
+        return (53 * hm.mm) + (6 * ofb.mm) + spacerMm + 36;
+      }
+      return state.strand.reduce((acc, entry) => {
+        const item = CATALOG_MAP[entry.itemId];
+        return acc + (item ? item.mm : 8);
+      }, 0);
+    }
+
+    function updateTelemetry() {
+      const targetMm = getTargetMm();
+      const currentMm = getCurrentStrandMm();
+      const pct = Math.min(100, Math.round((currentMm / targetMm) * 100));
+
+      document.getElementById('currentMmLabel').textContent = `${currentMm.toFixed(1)} mm`;
+      document.getElementById('targetMmLabel').textContent = `${targetMm} mm`;
+      document.getElementById('fillProgressBar').style.width = `${pct}%`;
+      document.getElementById('fillPercentLabel').textContent = `${pct}%`;
+
+      if (pct > 96) {
+        document.getElementById('fillProgressBar').className = 'h-full bg-emerald-600 transition-all duration-300';
+      } else {
+        document.getElementById('fillProgressBar').className = 'h-full bg-gradient-to-r from-brass to-amber-500 transition-all duration-300';
+      }
+
+      const count = state.style === 'rosary' ? 61 : state.strand.length;
+      document.getElementById('totalItemsLabel').textContent = count;
+
+      // Update selection bar
+      const selBar = document.getElementById('selectionBar');
+      const replaceBtn = document.getElementById('replaceModeBtn');
+      if (state.selectedUid && state.style !== 'rosary') {
+        const entry = state.strand.find(e => e.uid === state.selectedUid);
+        if (entry) {
+          const item = CATALOG_MAP[entry.itemId];
+          selBar.classList.remove('hidden');
+          document.getElementById('selectedBeadName').textContent = item.name;
+          document.getElementById('selectedBeadSize').textContent = state.replaceMode ? 'Tap any bead below to swap!' : `${item.mm}mm • ${item.note || ''}`;
+          const dot = document.getElementById('selectedBeadDot');
+          dot.style.background = item.colors ? item.colors[1] : (METAL_PALETTES[item.metal]?.mid || '#B8924A');
+          if (replaceBtn) {
+            replaceBtn.classList.toggle('bg-brass', state.replaceMode);
+            replaceBtn.classList.toggle('text-white', state.replaceMode);
+          }
+        } else {
+          selBar.classList.add('hidden');
+        }
+      } else {
+        state.replaceMode = false;
+        selBar.classList.add('hidden');
+      }
+    }
+
+    // Parametric curve samplers
+    function sampleBraceletPoint(t, cx, cy, R) {
+      // Start at top (-PI/2) and go clockwise
+      const theta = -Math.PI / 2 + t * Math.PI * 2;
+      return {
+        x: cx + R * Math.cos(theta),
+        y: cy + R * Math.sin(theta),
+        angle: theta + Math.PI / 2
+      };
+    }
+
+    function buildPolylineLUT(points) {
+      const lut = [{ x: points[0].x, y: points[0].y, dist: 0 }];
+      let total = 0;
+      for (let i = 1; i < points.length; i++) {
+        const dx = points[i].x - points[i - 1].x;
+        const dy = points[i].y - points[i - 1].y;
+        total += Math.hypot(dx, dy);
+        lut.push({ x: points[i].x, y: points[i].y, dist: total });
+      }
+      return { lut, totalLength: total };
+    }
+
+    function sampleLUT(lutObj, targetDist) {
+      const { lut, totalLength } = lutObj;
+      const d = Math.max(0, Math.min(totalLength, targetDist));
+      let lo = 0, hi = lut.length - 1;
+      while (lo < hi - 1) {
+        const mid = (lo + hi) >> 1;
+        if (lut[mid].dist <= d) lo = mid;
+        else hi = mid;
+      }
+      const p0 = lut[lo];
+      const p1 = lut[hi];
+      const seg = p1.dist - p0.dist || 1;
+      const alpha = (d - p0.dist) / seg;
+      const x = p0.x + (p1.x - p0.x) * alpha;
+      const y = p0.y + (p1.y - p0.y) * alpha;
+      const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+      return { x, y, angle };
+    }
+
+    function renderCanvas() {
+      const canvas = document.getElementById('studioCanvas');
+      const wrapper = document.getElementById('canvasWrapper');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = wrapper.getBoundingClientRect();
+
+      if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width;
+      const H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Apply user zoom centered in stage
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(state.zoom, state.zoom);
+      ctx.translate(-W / 2, -H / 2);
+
+      renderedHitTargets = [];
+      const wireStyle = WIRE_STYLES[state.wire] || WIRE_STYLES.silk;
+      const targetMm = getTargetMm();
+
+      if (state.style === 'bracelet') {
+        renderBraceletScene(ctx, W, H, targetMm, wireStyle);
+      } else if (state.style === 'necklace') {
+        renderNecklaceScene(ctx, W, H, targetMm, wireStyle);
+      } else if (state.style === 'rosary') {
+        renderRosaryScene(ctx, W, H, wireStyle);
+      } else if (state.style === 'keychain') {
+        renderKeychainScene(ctx, W, H, targetMm, wireStyle);
+      }
+
+      ctx.restore();
+    }
+
+    // --- A. BRACELET SCENE ---
+    function renderBraceletScene(ctx, W, H, targetMm, wireStyle) {
+      const cx = W / 2;
+      const cy = H / 2;
+      const minDim = Math.min(W, H);
+      const R = Math.max(85, minDim * 0.31);
+      const circumferencePx = 2 * Math.PI * R;
+      const pxPerMm = circumferencePx / targetMm;
+
+      // Subtle guide ring
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.strokeStyle = wireStyle.stroke;
+      ctx.lineWidth = wireStyle.width;
+      ctx.stroke();
+
+      // Inner subtle watermark
+      ctx.font = '600 18px "Cormorant Garamond", serif';
+      ctx.fillStyle = 'rgba(104, 99, 94, 0.16)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ALPHA MINISTRIES BEAD STUDIO', cx, cy - 6);
+      ctx.font = '500 10px Inter, sans-serif';
+      ctx.fillText(state.strand.length === 0 ? 'Tap any stone or charm below to begin' : `${targetMm}mm Loop`, cx, cy + 12);
+      ctx.restore();
+
+      if (state.strand.length === 0) return;
+
+      // Place beads flush edge-to-edge along the circular circumference
+      let cursorMm = 0;
+      const totalUsedMm = getCurrentStrandMm();
+      // Center design around bottom (PI/2) or start from top (-PI/2)
+      const startOffsetMm = (targetMm - Math.min(targetMm, totalUsedMm)) / 2;
+
+      state.strand.forEach((entry, index) => {
+        const item = CATALOG_MAP[entry.itemId];
+        if (!item) return;
+        const centerMm = startOffsetMm + cursorMm + item.mm / 2;
+        const t = (centerMm / targetMm) % 1;
+        const pt = sampleBraceletPoint(t, cx, cy, R);
+
+        // Pendants hang downward toward bottom of screen
+        const pieceAngle = (item.subType === 'pendant') ? 0 : pt.angle;
+        const isSel = entry.uid === state.selectedUid;
+
+        drawCatalogPiece(ctx, item, pt.x, pt.y, pxPerMm, pieceAngle, isSel);
+        renderedHitTargets.push({
+          uid: entry.uid,
+          index,
+          x: pt.x,
+          y: pt.y,
+          r: Math.max(14, (item.mm * pxPerMm) * 0.55)
+        });
+
+        cursorMm += item.mm;
+      });
+    }
+
+    // --- B. NECKLACE SCENE ---
+    function renderNecklaceScene(ctx, W, H, targetMm, wireStyle) {
+      const cx = W / 2;
+      const topY = Math.max(66, H * 0.15);
+      const botY = Math.min(H - 65, H * 0.83);
+      const halfW = Math.min(W * 0.36, 210);
+
+      // Build smooth catenary U-curve points
+      const pts = [];
+      const steps = 220;
+      for (let i = 0; i <= steps; i++) {
+        const u = (i / steps) * 2 - 1; // -1 to +1
+        const x = cx + u * halfW;
+        // Graceful U-drape curve
+        const y = botY - (botY - topY) * Math.pow(Math.abs(u), 1.85);
+        pts.push({ x, y });
+      }
+      const lutObj = buildPolylineLUT(pts);
+      const pxPerMm = (lutObj.totalLength * 1.35) / targetMm;
+
+      // Draw Lobster Clasp at top center
+      ctx.save();
+      ctx.strokeStyle = wireStyle.stroke;
+      ctx.lineWidth = wireStyle.width;
+      ctx.beginPath();
+      ctx.moveTo(cx - halfW, topY);
+      ctx.quadraticCurveTo(cx, topY - 26, cx + halfW, topY);
+      ctx.stroke();
+
+      // Clasp hardware icon at top
+      ctx.fillStyle = '#B8924A';
+      ctx.beginPath();
+      ctx.roundRect(cx - 8, topY - 19, 16, 8, 4);
+      ctx.fill();
+      ctx.restore();
+
+      // Draw active strand path
+      ctx.save();
+      ctx.beginPath();
+      pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.strokeStyle = wireStyle.stroke;
+      ctx.lineWidth = wireStyle.width;
+      ctx.stroke();
+      ctx.restore();
+
+      if (state.strand.length === 0) {
+        ctx.font = '500 12px Inter, sans-serif';
+        ctx.fillStyle = 'rgba(104, 99, 94, 0.45)';
+        ctx.textAlign = 'center';
+        ctx.fillText('Add beads & focal pendants to drape along the necklace', cx, (topY + botY) / 2);
+        return;
+      }
+
+      // Center beads around bottom focal point of the necklace
+      const totalPx = state.strand.reduce((sum, e) => sum + (CATALOG_MAP[e.itemId]?.mm || 8) * pxPerMm, 0);
+      let cursorPx = Math.max(12, (lutObj.totalLength - totalPx) / 2);
+
+      state.strand.forEach((entry, index) => {
+        const item = CATALOG_MAP[entry.itemId];
+        if (!item) return;
+        const itemPx = item.mm * pxPerMm;
+        const pos = sampleLUT(lutObj, cursorPx + itemPx / 2);
+        const pieceAngle = item.subType === 'pendant' ? 0 : pos.angle;
+        const isSel = entry.uid === state.selectedUid;
+
+        drawCatalogPiece(ctx, item, pos.x, pos.y, pxPerMm, pieceAngle, isSel);
+        renderedHitTargets.push({
+          uid: entry.uid,
+          index,
+          x: pos.x,
+          y: pos.y,
+          r: Math.max(14, itemPx * 0.55)
+        });
+
+        cursorPx += itemPx;
+      });
+    }
+
+    // --- C. AUTHENTIC 5-DECADE ROSARY SCENE ---
+    function renderRosaryScene(ctx, W, H, wireStyle) {
+      const cx = W / 2;
+      const topY = Math.max(74, H * 0.14);
+      const centerY = H * 0.56;
+      const loopRx = Math.min(W * 0.34, 185);
+      const loopRy = (centerY - topY) * 0.52;
+      const loopCy = topY + loopRy;
+
+      const hmItem = CATALOG_MAP[state.rosary.hailMaryId];
+      const ofItem = CATALOG_MAP[state.rosary.ourFatherId];
+      const spItem = CATALOG_MAP[state.rosary.spacerId];
+      const medalItem = CATALOG_MAP[state.rosary.centerpieceId];
+      const crossItem = CATALOG_MAP[state.rosary.crucifixId];
+
+      const pxPerMm = Math.max(2.3, Math.min(3.5, Math.min(W, H) / 185));
+
+      // Draw upper loop wire + lower drop wire
+      ctx.save();
+      ctx.strokeStyle = wireStyle.stroke;
+      ctx.lineWidth = wireStyle.width;
+      ctx.beginPath();
+      ctx.ellipse(cx, loopCy, loopRx, loopRy, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const crucifixY = Math.min(H - 68, centerY + Math.max(92, H * 0.25));
+      ctx.beginPath();
+      ctx.moveTo(cx, centerY + 10);
+      ctx.lineTo(cx, crucifixY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Build LUT around upper loop starting just left of bottom centerpiece (PI/2 + 0.14) to right (PI/2 - 0.14)
+      const loopPts = [];
+      const steps = 360;
+      const gapAngle = 0.13;
+      const startAngle = Math.PI / 2 + gapAngle;
+      const sweepAngle = Math.PI * 2 - gapAngle * 2;
+      for (let i = 0; i <= steps; i++) {
+        const a = startAngle + (i / steps) * sweepAngle;
+        loopPts.push({
+          x: cx + loopRx * Math.cos(a),
+          y: loopCy + loopRy * Math.sin(a)
+        });
+      }
+      const loopLut = buildPolylineLUT(loopPts);
+
+      // Sequence for 5 decades: 10 HM + OF + 10 HM + OF + 10 HM + OF + 10 HM + OF + 10 HM
+      const loopSequence = [];
+      for (let decade = 0; decade < 5; decade++) {
+        for (let b = 0; b < 10; b++) {
+          loopSequence.push({ item: hmItem, zone: 'hailMary' });
+        }
+        if (decade < 4) {
+          if (state.rosary.useSpacers && spItem) loopSequence.push({ item: spItem, zone: 'ourFather' });
+          loopSequence.push({ item: ofItem, zone: 'ourFather' });
+          if (state.rosary.useSpacers && spItem) loopSequence.push({ item: spItem, zone: 'ourFather' });
+        }
+      }
+
+      const stepDist = loopLut.totalLength / (loopSequence.length + 1);
+      loopSequence.forEach((node, idx) => {
+        const pos = sampleLUT(loopLut, stepDist * (idx + 1));
+        drawCatalogPiece(ctx, node.item, pos.x, pos.y, pxPerMm, pos.angle, false);
+      });
+
+      // Centerpiece Medal at junction
+      drawCatalogPiece(ctx, medalItem, cx, centerY - 6, pxPerMm * 1.15, 0, false);
+
+      // Lower Drop Strand: OF -> 3x HM -> OF -> Crucifix
+      const dropStart = centerY + 24;
+      const dropEnd = crucifixY - 12;
+      const dropSequence = [
+        { item: ofItem },
+        { item: hmItem },
+        { item: hmItem },
+        { item: hmItem },
+        { item: ofItem }
+      ];
+      dropSequence.forEach((node, idx) => {
+        const frac = (idx + 0.6) / dropSequence.length;
+        const dy = dropStart + frac * (dropEnd - dropStart);
+        drawCatalogPiece(ctx, node.item, cx, dy, pxPerMm, Math.PI / 2, false);
+      });
+
+      // Crucifix at bottom
+      drawCatalogPiece(ctx, crossItem, cx, crucifixY - 6, pxPerMm * 1.2, 0, false);
+    }
+
+    // --- D. KEYCHAIN SCENE ---
+    function renderKeychainScene(ctx, W, H, targetMm, wireStyle) {
+      const cx = W / 2;
+      const ringY = Math.max(76, H * 0.16);
+      const botY = Math.min(H - 65, H * 0.82);
+
+      // Top Split Keyring + Swivel Lobster Clasp
+      ctx.save();
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, ringY, 20, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, ringY, 17, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Swivel clasp housing
+      ctx.fillStyle = '#B8924A';
+      ctx.beginPath();
+      ctx.roundRect(cx - 5, ringY + 20, 10, 14, 3);
+      ctx.fill();
+
+      // Gentle S-curve vertical strap
+      const strapTop = ringY + 34;
+      const pts = [];
+      for (let i = 0; i <= 100; i++) {
+        const t = i / 100;
+        const y = strapTop + t * (botY - strapTop);
+        const x = cx + Math.sin(t * Math.PI) * 14;
+        pts.push({ x, y });
+      }
+      ctx.beginPath();
+      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.strokeStyle = wireStyle.stroke;
+      ctx.lineWidth = wireStyle.width + 0.5;
+      ctx.stroke();
+      ctx.restore();
+
+      const lutObj = buildPolylineLUT(pts);
+      const pxPerMm = lutObj.totalLength / targetMm;
+
+      if (state.strand.length === 0) {
+        ctx.font = '500 12px Inter, sans-serif';
+        ctx.fillStyle = 'rgba(104, 99, 94, 0.45)';
+        ctx.textAlign = 'center';
+        ctx.fillText('Stack beads and finish with a tassel or charm', cx, (strapTop + botY) / 2);
+        return;
+      }
+
+      let cursorPx = 6;
+      state.strand.forEach((entry, index) => {
+        const item = CATALOG_MAP[entry.itemId];
+        if (!item) return;
+        const itemPx = item.mm * pxPerMm;
+        const pos = sampleLUT(lutObj, cursorPx + itemPx / 2);
+        const pieceAngle = item.subType === 'pendant' ? 0 : pos.angle;
+        const isSel = entry.uid === state.selectedUid;
+
+        drawCatalogPiece(ctx, item, pos.x, pos.y, pxPerMm, pieceAngle, isSel);
+        renderedHitTargets.push({
+          uid: entry.uid,
+          index,
+          x: pos.x,
+          y: pos.y,
+          r: Math.max(15, itemPx * 0.55)
+        });
+
+        cursorPx += itemPx;
+      });
+    }
+
+    // =========================================================================
+    // 6. STRAND EDITING, SYMMETRY MIRROR & PATTERN REPEATER
+    // =========================================================================
+    function addCatalogItemToDesign(itemId) {
+      const item = CATALOG_MAP[itemId];
+      if (!item) return;
+
+      // Replace Mode: swap currently selected bead in-place
+      if (state.replaceMode && state.selectedUid && state.style !== 'rosary') {
+        const idx = state.strand.findIndex(e => e.uid === state.selectedUid);
+        if (idx !== -1) {
+          pushUndo();
+          state.strand[idx].itemId = itemId;
+          state.replaceMode = false;
+          updateTelemetry();
+          renderCanvas();
+          showToast(`Swapped with ${item.name}`);
+          return;
+        }
+      }
+
+      pushUndo();
+
+      if (state.style === 'rosary') {
+        if (item.subType === 'centerpiece') {
+          state.rosary.centerpieceId = itemId;
+          showToast(`Centerpiece set to ${item.name}`);
+        } else if (item.subType === 'crucifix' || item.charmType === 'cross') {
+          state.rosary.crucifixId = itemId;
+          showToast(`Crucifix set to ${item.name}`);
+        } else if (item.subType === 'spacer' || item.subType === 'cap') {
+          state.rosary.spacerId = itemId;
+          state.rosary.useSpacers = true;
+          showToast(`Pater Spacer set to ${item.name}`);
+        } else if (state.rosary.activeZone === 'ourFather') {
+          state.rosary.ourFatherId = itemId;
+          showToast(`Our Father beads set to ${item.name}`);
+        } else {
+          state.rosary.hailMaryId = itemId;
+          showToast(`Hail Mary decades set to ${item.name}`);
+        }
+        updateTelemetry();
+        renderCanvas();
+        return;
+      }
+
+      // Check capacity softly
+      const targetMm = getTargetMm();
+      const currentMm = getCurrentStrandMm();
+      const addMm = state.symmetry ? item.mm * 2 : item.mm;
+      if (currentMm + addMm > targetMm * 1.12) {
+        showToast('Strand is full! Increase size or remove a bead.');
+        return;
+      }
+
+      const newEntry = { uid: nextUid(), itemId };
+      if (state.symmetry && state.strand.length > 0) {
+        // Insert symmetrically at both ends
+        state.strand.unshift({ uid: nextUid(), itemId });
+        state.strand.push(newEntry);
+      } else {
+        state.strand.push(newEntry);
+      }
+
+      state.selectedUid = newEntry.uid;
+      updateTelemetry();
+      renderCanvas();
+    }
+
+    function repeatMotifToFill() {
+      if (state.style === 'rosary') {
+        showToast('Rosary auto-populates all 5 decades automatically!');
+        return;
+      }
+      if (state.strand.length === 0) {
+        showToast('Add 2–5 beads first to create a repeatable motif.');
+        return;
+      }
+      const targetMm = getTargetMm();
+      let currentMm = getCurrentStrandMm();
+      const motif = state.strand.map(e => e.itemId);
+      const motifMm = motif.reduce((s, id) => s + (CATALOG_MAP[id]?.mm || 8), 0);
+
+      if (currentMm + motifMm > targetMm) {
+        showToast('Not enough room left for another full motif repeat.');
+        return;
+      }
+
+      pushUndo();
+      let addedCount = 0;
+      while (currentMm + motifMm <= targetMm + 1) {
+        motif.forEach(id => {
+          state.strand.push({ uid: nextUid(), itemId: id });
+        });
+        currentMm += motifMm;
+        addedCount++;
+      }
+      updateTelemetry();
+      renderCanvas();
+      showToast(`Repeated motif ${addedCount}× to fill strand!`);
+    }
+
+    function fillRemainingWithSeedBeads() {
+      if (state.style === 'rosary') {
+        showToast('Rosary auto-populates all 5 decades automatically!');
+        return;
+      }
+      const targetMm = getTargetMm();
+      let currentMm = getCurrentStrandMm();
+      const seedId = state.wire === 'silver' ? 'seed-2-silver-lined' : 'seed-2-gold-lined';
+      const seedItem = CATALOG_MAP[seedId];
+      const remaining = targetMm - currentMm;
+
+      if (remaining < seedItem.mm) {
+        showToast('Strand is already filled to capacity!');
+        return;
+      }
+
+      pushUndo();
+      const count = Math.floor(remaining / seedItem.mm);
+      const half = Math.floor(count / 2);
+      // Add half to start and half to end to frame focal beads gracefully
+      for (let i = 0; i < half; i++) {
+        state.strand.unshift({ uid: nextUid(), itemId: seedId });
+      }
+      for (let i = 0; i < count - half; i++) {
+        state.strand.push({ uid: nextUid(), itemId: seedId });
+      }
+      updateTelemetry();
+      renderCanvas();
+      showToast(`Added ${count}× ${seedItem.name} to complete strand!`);
+    }
+
+    function loadCuratedPreset() {
+      pushUndo();
+      if (state.style === 'bracelet') {
+        const pattern = [
+          'crackle-galaxy-8', 'ab-crystal-rondelle-silver', 'crackle-white-8', 'spacer-mini-leaf-silver',
+          'porcelain-violet-floral-8', 'spacer-mini-leaf-silver', 'crackle-white-8', 'ab-crystal-rondelle-silver',
+          'pave-white-ab-10', 'crescent-moon-silver', 'pave-white-ab-10',
+          'ab-crystal-rondelle-silver', 'crackle-white-8', 'spacer-mini-leaf-silver', 'porcelain-violet-floral-8',
+          'spacer-mini-leaf-silver', 'crackle-white-8', 'ab-crystal-rondelle-silver', 'crackle-galaxy-8'
+        ];
+        state.strand = pattern.map(id => ({ uid: nextUid(), itemId: id }));
+        state.wire = 'silver';
+      } else if (state.style === 'necklace') {
+        const pattern = [
+          'seed-6-0-olive-gold', 'seed-6-0-terracotta-gold', 'gold-heishi-disc', 'milky-gold-marble-8', 'cap-dot-flower-gold',
+          'lacquered-turquoise-gold-8', 'cap-dot-flower-gold', 'pave-champagne-10', 'starburst-medallion',
+          'pave-champagne-10', 'cap-dot-flower-gold', 'lacquered-turquoise-gold-8',
+          'cap-dot-flower-gold', 'milky-gold-marble-8', 'gold-heishi-disc', 'seed-6-0-terracotta-gold', 'seed-6-0-olive-gold'
+        ];
+        state.strand = pattern.map(id => ({ uid: nextUid(), itemId: id }));
+        state.wire = 'gold';
+      } else if (state.style === 'rosary') {
+        state.rosary.hailMaryId = 'porcelain-rose-floral-10';
+        state.rosary.ourFatherId = 'pave-champagne-10';
+        state.rosary.spacerId = 'cap-hollow-filigree-gold';
+        state.rosary.useSpacers = true;
+        state.rosary.centerpieceId = 'miraculous-medal-gold';
+        state.rosary.crucifixId = 'ornate-crucifix-gold';
+        state.wire = 'gold';
+      } else if (state.style === 'keychain') {
+        const pattern = [
+          'y2k-star-sky', 'y2k-bow-pink', 'polka-dot-lavender-6',
+          'y2k-butterfly-pink', 'ab-champagne-8', 'silk-tassel-rose'
+        ];
+        state.strand = pattern.map(id => ({ uid: nextUid(), itemId: id }));
+        state.wire = 'silver';
+      }
+      state.selectedUid = null;
+      updateTelemetry();
+      renderCanvas();
+      showToast(`Loaded curated ${STYLE_CONFIGS[state.style].label} inspiration!`);
+    }
+
+    // =========================================================================
+    // 7. CANVAS POINTER & TOUCH INTERACTION (SELECT + DRAG REORDER)
+    // =========================================================================
+    function initCanvasInteractions() {
+      const canvas = document.getElementById('studioCanvas');
+
+      function getCanvasCoords(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        const rawX = clientX - rect.left;
+        const rawY = clientY - rect.top;
+        // Invert zoom transform
+        const W = rect.width;
+        const H = rect.height;
+        const x = (rawX - W / 2) / state.zoom + W / 2;
+        const y = (rawY - H / 2) / state.zoom + H / 2;
+        return { x, y };
+      }
+
+      function findHitBead(x, y) {
+        for (let i = renderedHitTargets.length - 1; i >= 0; i--) {
+          const t = renderedHitTargets[i];
+          if (Math.hypot(x - t.x, y - t.y) <= t.r + 4) {
+            return t;
+          }
+        }
+        return null;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.style === 'rosary') return;
+        const { x, y } = getCanvasCoords(e);
+        const hit = findHitBead(x, y);
+        if (hit) {
+          state.selectedUid = hit.uid;
+          state.draggingUid = hit.uid;
+          canvas.setPointerCapture(e.pointerId);
+        } else {
+          state.selectedUid = null;
+        }
+        updateTelemetry();
+        renderCanvas();
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.draggingUid || state.style === 'rosary') return;
+        const { x, y } = getCanvasCoords(e);
+        const dragIdx = state.strand.findIndex(item => item.uid === state.draggingUid);
+        if (dragIdx === -1) return;
+
+        // Find closest target slot to swap smoothly
+        let closestIdx = dragIdx;
+        let minDist = Infinity;
+        renderedHitTargets.forEach(t => {
+          const d = Math.hypot(x - t.x, y - t.y);
+          if (d < minDist) {
+            minDist = d;
+            closestIdx = t.index;
+          }
+        });
+
+        if (closestIdx !== dragIdx && minDist < 28) {
+          const [moved] = state.strand.splice(dragIdx, 1);
+          state.strand.splice(closestIdx, 0, moved);
+          renderCanvas();
+        }
+      });
+
+      const endDrag = () => {
+        if (state.draggingUid) {
+          state.draggingUid = null;
+          triggerSaveIndicator();
+        }
+      };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+    }
+
+    // =========================================================================
+    // 8. LIBRARY CATALOG UI & FILTERING
+    // =========================================================================
+    function renderLibraryGrid() {
+      const grid = document.getElementById('catalogGrid');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = CATALOG.filter(item => {
+        if (state.activeCategory !== 'all' && item.category !== state.activeCategory) return false;
+        if (state.activeVibe !== 'all' && item.vibe !== state.activeVibe) return false;
+        if (state.sizeFilter !== 'all') {
+          const sf = Number(state.sizeFilter);
+          if (sf === 2 && item.mm > 3.5) return false;
+          if (sf === 12 && item.mm < 11) return false;
+          if (sf !== 2 && sf !== 12 && Math.round(item.mm) !== sf) return false;
+        }
+        if (query) {
+          const hay = `${item.name} ${item.vibe} ${item.note || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-10 text-center space-y-2">
+            <div class="text-sm font-semibold text-charcoal">No matching beads or charms</div>
+            <p class="text-xs text-slateWarm">Try clearing your vibe or size filter to see all ${CATALOG.length} studio pieces.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const thumbUrl = getItemThumbnail(item);
+        return `
+          <button
+            data-add-id="${item.id}"
+            class="catalog-card group bg-white hover:bg-brassLight/40 border border-stoneBorder hover:border-brass rounded-2xl p-2.5 flex flex-col items-center text-center transition-all shadow-2xs active:scale-95 cursor-pointer"
+          >
+            <div class="w-14 h-14 flex items-center justify-center mb-1.5 relative">
+              <img src="${thumbUrl}" alt="${item.name}" class="w-14 h-14 object-contain group-hover:scale-110 transition-transform" />
+              <span class="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-stoneLight text-[9px] font-bold text-slateWarm border border-stoneBorder/70">
+                ${item.mm}mm
+              </span>
+            </div>
+            <div class="text-[11px] font-bold text-charcoal leading-tight line-clamp-1 w-full">${item.name}</div>
+            <div class="text-[10px] text-slateWarm line-clamp-1 w-full mt-0.5">${item.note || item.vibe}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. RECIPE SUMMARY MODAL & PNG SNAPSHOT EXPORT
+    // =========================================================================
+    function openRecipeModal() {
+      const modal = document.getElementById('recipeModal');
+      const container = document.getElementById('recipeListContainer');
+      const counts = {};
+
+      if (state.style === 'rosary') {
+        counts[state.rosary.hailMaryId] = 53;
+        counts[state.rosary.ourFatherId] = 6;
+        if (state.rosary.useSpacers) counts[state.rosary.spacerId] = 12;
+        counts[state.rosary.centerpieceId] = 1;
+        counts[state.rosary.crucifixId] = 1;
+      } else {
+        state.strand.forEach(entry => {
+          counts[entry.itemId] = (counts[entry.itemId] || 0) + 1;
+        });
+      }
+
+      const entries = Object.entries(counts);
+      if (entries.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slateWarm text-center py-8">Your strand is currently empty. Add beads or charms to generate your crafting recipe!</p>`;
+      } else {
+        container.innerHTML = entries.map(([id, qty]) => {
+          const item = CATALOG_MAP[id];
+          const thumb = getItemThumbnail(item);
+          return `
+            <div class="flex items-center justify-between bg-alabaster border border-stoneBorder rounded-2xl p-2.5">
+              <div class="flex items-center gap-3">
+                <img src="${thumb}" alt="${item.name}" class="w-10 h-10 object-contain bg-white rounded-xl border border-stoneBorder p-1" />
+                <div>
+                  <div class="text-xs font-bold text-charcoal">${item.name}</div>
+                  <div class="text-[11px] text-slateWarm">${item.mm}mm • ${item.note || item.vibe}</div>
+                </div>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-white border border-stoneBorder text-xs font-bold text-brassDark">
+                × ${qty}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const totalCount = entries.reduce((sum, [, q]) => sum + q, 0);
+      document.getElementById('recipeSubtitle').textContent = `${state.title} — ${STYLE_CONFIGS[state.style].label}`;
+      document.getElementById('recipeTotalLength').textContent = `${getCurrentStrandMm().toFixed(1)} mm`;
+      document.getElementById('recipeTotalCount').textContent = `${totalCount} pcs`;
+      modal.classList.remove('hidden');
+    }
+
+    function exportSnapshotPng() {
+      // Deselect halo before capture for clean studio print
+      const prevSel = state.selectedUid;
+      state.selectedUid = null;
+      renderCanvas();
+
+      const srcCanvas = document.getElementById('studioCanvas');
+      const out = document.createElement('canvas');
+      out.width = srcCanvas.width;
+      out.height = srcCanvas.height;
+      const octx = out.getContext('2d');
+
+      // Alabaster background
+      octx.fillStyle = '#FAF9F6';
+      octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(srcCanvas, 0, 0);
+
+      // Subtle watermark footer
+      const dpr = window.devicePixelRatio || 1;
+      octx.fillStyle = '#68635E';
+      octx.font = `600 ${13 * dpr}px Inter, sans-serif`;
+      octx.fillText(`${state.title} • Alpha Ministries Bead Studio (${STYLE_CONFIGS[state.style].label}, ${getCurrentStrandMm().toFixed(0)}mm)`, 24 * dpr, out.height - 22 * dpr);
+
+      const link = document.createElement('a');
+      link.download = `${state.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.png`;
+      link.href = out.toDataURL('image/png');
+      link.click();
+
+      state.selectedUid = prevSel;
+      renderCanvas();
+      showToast('High-resolution PNG snapshot exported!');
+    }
+
+    // =========================================================================
+    // 10. EVENT BINDINGS & INITIALIZATION
+    // =========================================================================
+    function syncStyleUI() {
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        const active = btn.dataset.style === state.style;
+        btn.className = active
+          ? 'style-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-charcoal shadow-xs'
+          : 'style-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slateWarm hover:text-charcoal';
+      });
+
+      const sizeSelect = document.getElementById('sizeSelector');
+      const cfg = STYLE_CONFIGS[state.style];
+      sizeSelect.innerHTML = cfg.sizes.map(s => `<option value="${s.id}" ${s.id === state.sizeId ? 'selected' : ''}>${s.label}</option>`).join('');
+
+      const rosaryBar = document.getElementById('rosarySubControls');
+      if (state.style === 'rosary') rosaryBar.classList.remove('hidden');
+      else rosaryBar.classList.add('hidden');
+    }
+
+    function bindEvents() {
+      // Project Title
+      document.getElementById('projectTitleInput').addEventListener('input', (e) => {
+        state.title = e.target.value || 'Untitled Design';
+        triggerSaveIndicator();
+      });
+
+      // Base Style Buttons
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextStyle = btn.dataset.style;
+          if (nextStyle === state.style) return;
+          pushUndo();
+          state.style = nextStyle;
+          state.sizeId = STYLE_CONFIGS[nextStyle].defaultSize;
+          state.selectedUid = null;
+          syncStyleUI();
+          updateTelemetry();
+          renderCanvas();
+        });
+      });
+
+      // Size Selector
+      document.getElementById('sizeSelector').addEventListener('change', (e) => {
+        pushUndo();
+        state.sizeId = e.target.value;
+        updateTelemetry();
+        renderCanvas();
+      });
+
+      // Rosary Zone Toggles
+      document.querySelectorAll('.rosary-zone-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.rosary.activeZone = btn.dataset.rosaryZone;
+          document.querySelectorAll('.rosary-zone-btn').forEach(b => {
+            b.className = b === btn
+              ? 'rosary-zone-btn px-3 py-1 rounded-full text-xs font-semibold bg-charcoal text-white transition-all'
+              : 'rosary-zone-btn px-3 py-1 rounded-full text-xs font-semibold text-slateWarm hover:text-charcoal transition-all';
+          });
+          // Auto-switch library tab to match zone
+          if (state.rosary.activeZone === 'centerpiece' || state.rosary.activeZone === 'crucifix') {
+            switchLibraryCategory('charms');
+          } else {
+            switchLibraryCategory('crystals');
+          }
+        });
+      });
+
+      // Undo / Redo
+      document.getElementById('undoBtn').addEventListener('click', undo);
+      document.getElementById('redoBtn').addEventListener('click', redo);
+
+      // Symmetry Mirror Toggle
+      document.getElementById('symmetryBtn').addEventListener('click', (e) => {
+        state.symmetry = !state.symmetry;
+        const btn = e.currentTarget;
+        btn.classList.toggle('bg-brassLight', state.symmetry);
+        btn.classList.toggle('border-brass', state.symmetry);
+        btn.classList.toggle('text-brassDark', state.symmetry);
+        showToast(state.symmetry ? 'Mirror Symmetry ON — beads add to both sides' : 'Mirror Symmetry OFF');
+      });
+      // Repeat Motif & Seed Fill
+      document.getElementById('repeatPatternBtn').addEventListener('click', repeatMotifToFill);
+      document.getElementById('seedFillBtn').addEventListener('click', fillRemainingWithSeedBeads);
+
+      // Inspire Me Preset
+      document.getElementById('loadPresetBtn').addEventListener('click', loadCuratedPreset);
+
+      // Wire Color Swatches
+      document.querySelectorAll('.wire-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pushUndo();
+          state.wire = btn.dataset.wire;
+          document.querySelectorAll('.wire-btn').forEach(b => b.classList.remove('ring-2', 'ring-brass', 'ring-offset-1'));
+          btn.classList.add('ring-2', 'ring-brass', 'ring-offset-1');
+          renderCanvas();
+        });
+      });
+
+      // Zoom Controls
+      document.getElementById('zoomInBtn').addEventListener('click', () => {
+        state.zoom = Math.min(1.6, +(state.zoom + 0.1).toFixed(1));
+        document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+        renderCanvas();
+      });
+      document.getElementById('zoomOutBtn').addEventListener('click', () => {
+        state.zoom = Math.max(0.7, +(state.zoom - 0.1).toFixed(1));
+        document.getElementById('zoomLabel').textContent = `${Math.round(state.zoom * 100)}%`;
+        renderCanvas();
+      });
+
+      // Selection Bar Actions
+      document.getElementById('moveLeftBtn').addEventListener('click', () => {
+        const idx = state.strand.findIndex(e => e.uid === state.selectedUid);
+        if (idx > 0) {
+          pushUndo();
+          const [item] = state.strand.splice(idx, 1);
+          state.strand.splice(idx - 1, 0, item);
+          renderCanvas();
+        }
+      });
+      document.getElementById('moveRightBtn').addEventListener('click', () => {
+        const idx = state.strand.findIndex(e => e.uid === state.selectedUid);
+        if (idx !== -1 && idx < state.strand.length - 1) {
+          pushUndo();
+          const [item] = state.strand.splice(idx, 1);
+          state.strand.splice(idx + 1, 0, item);
+          renderCanvas();
+        }
+      });
+      document.getElementById('replaceModeBtn').addEventListener('click', () => {
+        state.replaceMode = !state.replaceMode;
+        updateTelemetry();
+        if (state.replaceMode) showToast('Tap any bead in the library to replace selected item');
+      });
+      document.getElementById('duplicateBeadBtn').addEventListener('click', () => {
+        const idx = state.strand.findIndex(e => e.uid === state.selectedUid);
+        if (idx !== -1) {
+          pushUndo();
+          const copy = { uid: nextUid(), itemId: state.strand[idx].itemId };
+          state.strand.splice(idx + 1, 0, copy);
+          state.selectedUid = copy.uid;
+          updateTelemetry();
+          renderCanvas();
+        }
+      });
+      document.getElementById('deleteBeadBtn').addEventListener('click', () => {
+        const idx = state.strand.findIndex(e => e.uid === state.selectedUid);
+        if (idx !== -1) {
+          pushUndo();
+          state.strand.splice(idx, 1);
+          state.selectedUid = null;
+          updateTelemetry();
+          renderCanvas();
+        }
+      });
+      document.getElementById('deselectBtn').addEventListener('click', () => {
+        state.selectedUid = null;
+        updateTelemetry();
+        renderCanvas();
+      });
+
+      // Clear Strand Modal
+      document.getElementById('clearCanvasBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('hidden');
+      });
+      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('hidden');
+      });
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        pushUndo();
+        state.strand = [];
+        state.selectedUid = null;
+        document.getElementById('confirmModal').classList.add('hidden');
+        updateTelemetry();
+        renderCanvas();
+        showToast('Strand cleared');
+      });
+
+      // Recipe Modal & Export
+      document.getElementById('recipeBtn').addEventListener('click', openRecipeModal);
+      document.getElementById('closeRecipeModalBtn').addEventListener('click', () => {
+        document.getElementById('recipeModal').classList.add('hidden');
+      });
+      document.getElementById('exportPngBtn').addEventListener('click', exportSnapshotPng);
+      document.getElementById('downloadRecipePngBtn').addEventListener('click', () => {
+        document.getElementById('recipeModal').classList.add('hidden');
+        exportSnapshotPng();
+      });
+      document.getElementById('copyRecipeBtn').addEventListener('click', () => {
+        const counts = {};
+        if (state.style === 'rosary') {
+          counts[state.rosary.hailMaryId] = 53;
+          counts[state.rosary.ourFatherId] = 6;
+          counts[state.rosary.centerpieceId] = 1;
+          counts[state.rosary.crucifixId] = 1;
+        } else {
+          state.strand.forEach(e => counts[e.itemId] = (counts[e.itemId] || 0) + 1);
+        }
+        const lines = [`${state.title} (${STYLE_CONFIGS[state.style].label})`, '---'];
+        Object.entries(counts).forEach(([id, q]) => {
+          const it = CATALOG_MAP[id];
+          lines.push(`• ${q}× ${it.name} (${it.mm}mm)`);
+        });
+        const ta = document.createElement('textarea');
+        ta.value = lines.join('\n');
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Recipe copied to clipboard!');
+      });
+
+      // Library Category Tabs
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchLibraryCategory(tab.dataset.cat));
+      });
+
+      // Vibe Filter Chips
+      document.querySelectorAll('.vibe-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.activeVibe = chip.dataset.vibe;
+          document.querySelectorAll('.vibe-chip').forEach(c => {
+            c.className = c === chip
+              ? 'vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-charcoal text-white shrink-0 flex items-center gap-1'
+              : 'vibe-chip px-2.5 py-1 rounded-full text-[11px] font-semibold bg-stoneLight text-slateWarm hover:text-charcoal shrink-0 flex items-center gap-1';
+          });
+          renderLibraryGrid();
+        });
+      });
+
+      // Size Filter Dropdown
+      document.getElementById('sizeFilterSelect').addEventListener('change', (e) => {
+        state.sizeFilter = e.target.value;
+        renderLibraryGrid();
+      });
+
+      // Search Input
+      const searchInput = document.getElementById('librarySearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderLibraryGrid();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderLibraryGrid();
+      });
+
+      // Delegated Click on Catalog Cards
+      document.getElementById('catalogGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-add-id]');
+        if (card) {
+          addCatalogItemToDesign(card.dataset.addId);
+        }
+      });
+
+      // Window Resize
+      window.addEventListener('resize', renderCanvas);
+    }
+
+    function switchLibraryCategory(cat) {
+      state.activeCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(t => {
+        const active = t.dataset.cat === cat;
+        t.className = active
+          ? 'cat-tab px-2.5 py-2 rounded-t-xl text-xs font-bold whitespace-nowrap bg-white text-charcoal border-t border-x border-stoneBorder -mb-px'
+          : 'cat-tab px-2.5 py-2 rounded-t-xl text-xs font-semibold whitespace-nowrap text-slateWarm hover:text-charcoal';
+      });
+      renderLibraryGrid();
+    }
+
+    // Boot Studio
+    window.addEventListener('DOMContentLoaded', () => {
+      syncStyleUI();
+      bindEvents();
+      initCanvasInteractions();
+      renderLibraryGrid();
+      // Start with an inspiring starter motif so the studio immediately feels tactile
+      loadCuratedPreset();
+      state.undoStack = [];
+      updateUndoRedoButtons();
+    });
+  </script>
+</body>
+</html>
