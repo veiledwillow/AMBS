@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html 0lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -260,13 +260,8 @@
             ✦ Seed Fill
           </button>
         </div>
-
-        <!-- Right Preset & Delete / Clear Actions -->
+        <!-- Right Delete & Clear Actions -->
         <div class="pointer-events-auto flex items-center gap-1.5">
-          <button id="presetBtn"
-            class="bg-white/95 backdrop-blur-md border border-stoneBorder px-3 py-1.5 rounded-xl text-xs font-semibold text-brass hover:bg-brassLight transition-all shadow-sm">
-            ✨ Inspire Me
-          </button>
           <button id="deleteLastBtn" title="Delete selected or last bead"
             class="bg-white/95 backdrop-blur-md border border-stoneBorder px-3 py-1.5 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 transition-all shadow-sm">
             Delete
@@ -282,14 +277,14 @@
     <!-- RIGHT / BOTTOM MATERIAL & BEAD CATALOG DRAWER -->
     <section class="h-[55%] lg:h-full lg:w-[440px] xl:w-[480px] bg-white border-t lg:border-t-0 lg:border-l border-stoneBorder flex flex-col shrink-0 z-20 shadow-[0_-8px_30px_rgba(0,0,0,0.04)]">
 
-      <!-- Search & Vibe Filter Bar -->
+      <!-- Search & Finish Filter Bar -->
       <div class="p-3 border-b border-stoneBorder space-y-2.5 shrink-0">
         <div class="flex items-center gap-2">
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-slateWarm absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
-            <input id="searchInput" type="text" placeholder="Search 145+ crystals, crackle, porcelain, caps, seed..."
+            <input id="searchInput" type="text" placeholder="Search 180+ crystals, silicone, crackle, porcelain, caps..."
               class="w-full pl-9 pr-3 py-2 bg-stoneLight/70 border border-stoneBorder/80 rounded-xl text-xs text-charcoal placeholder:text-slateWarm focus:outline-none focus:border-brass focus:bg-white transition-all" />
           </div>
           <select id="sizeFilterSelect" aria-label="Filter by Millimeter Size"
@@ -301,26 +296,32 @@
           </select>
         </div>
 
-        <!-- Style & Finish Chips -->
+        <!-- Finish & Vibe Sub-Filter Chips -->
         <div id="vibeChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button data-vibe="all" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-charcoal text-white shrink-0">All Styles</button>
+          <button data-vibe="all" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-charcoal text-white shrink-0">All Finishes</button>
+          <button data-vibe="ROYGBIV" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">ROYGBIV</button>
+          <button data-vibe="Pastel" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Pastels</button>
+          <button data-vibe="Pattern" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Patterns &amp; Prints</button>
           <button data-vibe="Crackle" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Crackle &amp; Galaxy</button>
           <button data-vibe="AB" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">AB Iridescent</button>
           <button data-vibe="Rhinestone" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Pavé &amp; Sparkle</button>
           <button data-vibe="Gold" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Gold Findings</button>
           <button data-vibe="Silver" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Silver Findings</button>
           <button data-vibe="Faith" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Crosses &amp; Faith</button>
-          <button data-vibe="Pastel" class="vibe-chip px-2.5 py-1 rounded-lg text-[11px] font-medium bg-stoneLight text-slateWarm hover:text-charcoal shrink-0">Pastel &amp; Y2K</button>
         </div>
       </div>
 
       <!-- Category Sidebar + Scrollable Material Grid -->
       <div class="flex-1 flex min-h-0 overflow-hidden">
-        <!-- Left Vertical Category Rail -->
+        <!-- Left Vertical Material Category Rail -->
         <aside id="categoryRail" class="w-20 sm:w-24 bg-alabaster border-r border-stoneBorder p-1.5 flex flex-col gap-1 overflow-y-auto no-scrollbar shrink-0">
           <button data-cat="crystals" class="cat-btn active flex flex-col items-center justify-center p-2 rounded-xl bg-charcoal text-white text-center transition-all">
             <span class="text-base mb-0.5">💎</span>
             <span class="text-[10px] font-semibold leading-tight">Crystals</span>
+          </button>
+          <button data-cat="silicone" class="cat-btn flex flex-col items-center justify-center p-2 rounded-xl text-slateWarm hover:bg-stoneLight text-center transition-all">
+            <span class="text-base mb-0.5">🫧</span>
+            <span class="text-[10px] font-semibold leading-tight">Silicone</span>
           </button>
           <button data-cat="beads" class="cat-btn flex flex-col items-center justify-center p-2 rounded-xl text-slateWarm hover:bg-stoneLight text-center transition-all">
             <span class="text-base mb-0.5">🔮</span>
@@ -490,12 +491,46 @@
       { id: 'obsidian', name: 'Black Obsidian 8mm', cat: 'beads', mm: 8, shape: 'round', finish: 'gloss', c1: '#64748B', c2: '#1E293B', c3: '#020617', vibes: [] },
       { id: 'howlite', name: 'White Marble Howlite 8mm', cat: 'beads', mm: 8, shape: 'round', finish: 'veined', c1: '#FFFFFF', c2: '#F1F5F9', c3: '#64748B', vibes: [] },
       { id: 'rhodonite', name: 'Blush Rhodonite 8mm', cat: 'beads', mm: 8, shape: 'round', finish: 'veined', c1: '#FBCFE8', c2: '#EC4899', c3: '#1F2937', vibes: ['Pastel'] },
-      { id: 'sil-coral', name: 'Velvet Coral Silicone 12mm', cat: 'beads', mm: 12, shape: 'round', finish: 'matte', c1: '#FDA4AF', c2: '#F43F5E', c3: '#BE123C', vibes: ['Pastel'] },
-      { id: 'sil-mint', name: 'Velvet Mint Silicone 12mm', cat: 'beads', mm: 12, shape: 'round', finish: 'matte', c1: '#A7F3D0', c2: '#34D399', c3: '#059669', vibes: ['Pastel'] },
-      { id: 'sil-lavender', name: 'Velvet Lavender Silicone 12mm', cat: 'beads', mm: 12, shape: 'round', finish: 'matte', c1: '#E9D5FF', c2: '#C084FC', c3: '#7E22CE', vibes: ['Pastel'] },
-      { id: 'sil-butter', name: 'Velvet Buttercream Silicone 12mm', cat: 'beads', mm: 12, shape: 'round', finish: 'matte', c1: '#FEF9C3', c2: '#FDE047', c3: '#CA8A04', vibes: ['Pastel'] },
       { id: 'sandalwood', name: 'Sacred Sandalwood 8mm', cat: 'beads', mm: 8, shape: 'round', finish: 'matte', c1: '#D6A87C', c2: '#9A6B42', c3: '#5C3A1E', vibes: ['Faith'] },
       { id: 'lava-stone', name: 'Volcanic Lava Diffuser 8mm', cat: 'beads', mm: 8, shape: 'round', finish: 'matte', c1: '#52525B', c2: '#27272A', c3: '#09090B', vibes: [] },
+
+      // --- SILICONE BEADS: 6MM - 10MM ROYGBIV, PASTELS, PATTERNS & SHAPES (36 items) ---
+      { id: 'sil-red-8', name: 'Cherry Red Velvet Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#FCA5A5', c2: '#EF4444', c3: '#991B1B', vibes: ['ROYGBIV'] },
+      { id: 'sil-orange-8', name: 'Tangerine Velvet Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#FDBA74', c2: '#F97316', c3: '#9A3412', vibes: ['ROYGBIV'] },
+      { id: 'sil-yellow-8', name: 'Sunflower Velvet Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#FEF08A', c2: '#EAB308', c3: '#854D0E', vibes: ['ROYGBIV'] },
+      { id: 'sil-green-8', name: 'Kelly Green Velvet Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#86EFAC', c2: '#22C55E', c3: '#166534', vibes: ['ROYGBIV'] },
+      { id: 'sil-blue-8', name: 'Cobalt Blue Velvet Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#93C5FD', c2: '#2563EB', c3: '#1E3A8A', vibes: ['ROYGBIV'] },
+      { id: 'sil-indigo-8', name: 'Deep Indigo Velvet Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#A5B4FC', c2: '#4F46E5', c3: '#312E81', vibes: ['ROYGBIV'] },
+      { id: 'sil-violet-8', name: 'Royal Violet Velvet Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#D8B4FE', c2: '#9333EA', c3: '#581C87', vibes: ['ROYGBIV'] },
+      { id: 'sil-red-6', name: 'Mini Cherry Silicone Spacer 6mm', cat: 'silicone', mm: 6, shape: 'round', finish: 'matte', c1: '#FCA5A5', c2: '#EF4444', c3: '#991B1B', vibes: ['ROYGBIV'] },
+      { id: 'sil-yellow-6', name: 'Mini Marigold Silicone Spacer 6mm', cat: 'silicone', mm: 6, shape: 'round', finish: 'matte', c1: '#FEF08A', c2: '#EAB308', c3: '#854D0E', vibes: ['ROYGBIV'] },
+      { id: 'sil-blue-6', name: 'Mini Sapphire Silicone Spacer 6mm', cat: 'silicone', mm: 6, shape: 'round', finish: 'matte', c1: '#93C5FD', c2: '#2563EB', c3: '#1E3A8A', vibes: ['ROYGBIV'] },
+      { id: 'sil-coral', name: 'Pastel Blush Coral Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#FFE4E6', c2: '#FDA4AF', c3: '#E11D48', vibes: ['Pastel'] },
+      { id: 'sil-peach', name: 'Pastel Apricot Peach Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#FFEDD5', c2: '#FDBA74', c3: '#EA580C', vibes: ['Pastel'] },
+      { id: 'sil-butter', name: 'Pastel Buttercream Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#FEF9C3', c2: '#FDE047', c3: '#CA8A04', vibes: ['Pastel'] },
+      { id: 'sil-mint', name: 'Pastel Seafoam Mint Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#D1FAE5', c2: '#6EE7B7', c3: '#059669', vibes: ['Pastel'] },
+      { id: 'sil-babyblue', name: 'Pastel Baby Blue Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#E0F2FE', c2: '#7DD3FC', c3: '#0284C7', vibes: ['Pastel'] },
+      { id: 'sil-periwinkle', name: 'Pastel Periwinkle Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#E0E7FF', c2: '#A5B4FC', c3: '#4F46E5', vibes: ['Pastel'] },
+      { id: 'sil-lavender', name: 'Pastel Lilac Lavender Silicone 8mm', cat: 'silicone', mm: 8, shape: 'round', finish: 'matte', c1: '#F3E8FF', c2: '#D8B4FE', c3: '#7E22CE', vibes: ['Pastel'] },
+      { id: 'sil-pat-marble-pink', name: 'Rose Marble Swirl Silicone 10mm', cat: 'silicone', mm: 10, shape: 'round', finish: 'sil-marble', c1: '#FFFFFF', c2: '#F472B6', c3: '#9D174D', vibes: ['Pattern', 'Pastel'] },
+      { id: 'sil-pat-marble-teal', name: 'Ocean Tie-Dye Swirl Silicone 10mm', cat: 'silicone', mm: 10, shape: 'round', finish: 'sil-marble', c1: '#E0F2FE', c2: '#14B8A6', c3: '#1E3A8A', vibes: ['Pattern'] },
+      { id: 'sil-pat-leopard', name: 'Caramel Leopard Print Silicone 10mm', cat: 'silicone', mm: 10, shape: 'round', finish: 'sil-leopard', c1: '#FEF3C7', c2: '#D97706', c3: '#291505', vibes: ['Pattern'] },
+      { id: 'sil-pat-cow', name: 'Dairy Cow Spot Silicone 10mm', cat: 'silicone', mm: 10, shape: 'round', finish: 'sil-cow', c1: '#FFFFFF', c2: '#F1F5F9', c3: '#18181B', vibes: ['Pattern'] },
+      { id: 'sil-pat-polka', name: 'Blush Polka-Dot Silicone 10mm', cat: 'silicone', mm: 10, shape: 'round', finish: 'sil-polka', c1: '#FCE7F3', c2: '#F472B6', c3: '#FFFFFF', vibes: ['Pattern', 'Pastel'] },
+      { id: 'sil-pat-confetti', name: 'Rainbow Sprinkle Confetti Silicone 10mm', cat: 'silicone', mm: 10, shape: 'round', finish: 'sil-confetti', c1: '#FFFFFF', c2: '#F8FAFC', c3: '#CBD5E1', vibes: ['Pattern', 'ROYGBIV'] },
+      { id: 'sil-pat-stripe', name: 'Pastel Rainbow Stripe Silicone 10mm', cat: 'silicone', mm: 10, shape: 'round', finish: 'sil-stripe', c1: '#FDA4AF', c2: '#FDE047', c3: '#7DD3FC', vibes: ['Pattern', 'Pastel', 'ROYGBIV'] },
+      { id: 'sil-shp-heart-red', name: 'Cherry Silicone Heart 10mm', cat: 'silicone', mm: 10, shape: 'heart', finish: 'matte', c1: '#FCA5A5', c2: '#EF4444', c3: '#991B1B', vibes: ['ROYGBIV'] },
+      { id: 'sil-shp-heart-pink', name: 'Pastel Pink Silicone Heart 10mm', cat: 'silicone', mm: 10, shape: 'heart', finish: 'matte', c1: '#FCE7F3', c2: '#F472B6', c3: '#BE185D', vibes: ['Pastel'] },
+      { id: 'sil-shp-star-yel', name: 'Sunshine Silicone Star 10mm', cat: 'silicone', mm: 10, shape: 'star', finish: 'matte', c1: '#FEF9C3', c2: '#FACC15', c3: '#A16207', vibes: ['ROYGBIV', 'Pastel'] },
+      { id: 'sil-shp-star-blue', name: 'Sky Blue Silicone Star 10mm', cat: 'silicone', mm: 10, shape: 'star', finish: 'matte', c1: '#E0F2FE', c2: '#38BDF8', c3: '#0369A1', vibes: ['Pastel'] },
+      { id: 'sil-shp-flower-mint', name: 'Mint Daisy Silicone Flower 10mm', cat: 'silicone', mm: 10, shape: 'flower', finish: 'matte', c1: '#D1FAE5', c2: '#34D399', c3: '#047857', vibes: ['Pastel'] },
+      { id: 'sil-shp-flower-lav', name: 'Lavender Daisy Silicone Flower 10mm', cat: 'silicone', mm: 10, shape: 'flower', finish: 'matte', c1: '#F3E8FF', c2: '#C084FC', c3: '#6B21A8', vibes: ['Pastel'] },
+      { id: 'sil-shp-bfly-peach', name: 'Peach Silicone Butterfly 10mm', cat: 'silicone', mm: 10, shape: 'butterfly', finish: 'matte', c1: '#FFEDD5', c2: '#FB923C', c3: '#C2410C', vibes: ['Pastel'] },
+      { id: 'sil-shp-bow-pink', name: 'Blush Silicone Ribbon Bow 10mm', cat: 'silicone', mm: 10, shape: 'bow', finish: 'matte', c1: '#FCE7F3', c2: '#F472B6', c3: '#BE185D', vibes: ['Pastel'] },
+      { id: 'sil-shp-cross-white', name: 'Pure White Silicone Cross 10mm', cat: 'silicone', mm: 10, shape: 'cross-bead', finish: 'matte', c1: '#FFFFFF', c2: '#F1F5F9', c3: '#94A3B8', vibes: ['Faith'] },
+      { id: 'sil-shp-cross-lav', name: 'Lavender Silicone Cross 10mm', cat: 'silicone', mm: 10, shape: 'cross-bead', finish: 'matte', c1: '#F3E8FF', c2: '#C084FC', c3: '#6B21A8', vibes: ['Faith', 'Pastel'] },
+      { id: 'sil-shp-hex-sage', name: 'Faceted Sage Silicone Hexagon 8mm', cat: 'silicone', mm: 8, shape: 'sil-hex', finish: 'matte', c1: '#D1FAE5', c2: '#6EE7B7', c3: '#065F46', vibes: ['Pastel'] },
+      { id: 'sil-shp-lentil-coral', name: 'Abacus Coral Silicone Lentil 8mm', cat: 'silicone', mm: 8, shape: 'sil-lentil', finish: 'matte', c1: '#FFE4E6', c2: '#FB7185', c3: '#BE123C', vibes: ['Pastel'] },
 
       // --- NOVELTY, CROSS BEADS, METALLIC TEARDROPS & Y2K SHAPES (22 items) ---
       { id: 'nov-cross-white', name: 'Milk White Cross Bead 12mm', cat: 'novelty', mm: 12, shape: 'cross-bead', finish: 'gloss', c1: '#FFFFFF', c2: '#E2E8F0', c3: '#94A3B8', vibes: ['Faith', 'Pastel'] },
@@ -609,9 +644,9 @@
     // 2. PROCEDURAL 3D PHOTOREALISTIC BEAD, SPACER & CHARM RENDERER
     // =========================================================================
     const METAL_PALETTES = {
-      gold: { light: '#FFF8D6', mid: '#E3B94B', dark: '#6E4C10', rim: '#422B05' },
-      silver: { light: '#FFFFFF', mid: '#CBD5E1', dark: '#475569', rim: '#1E293B' },
-      rosegold: { light: '#FFF1F2', mid: '#E69D8C', dark: '#7C392B', rim: '#431910' }
+      gold: { light: '#FFFBEB', sheen: '#FDE68A', mid: '#D4AF37', deep: '#854D0E', dark: '#451A03', rim: '#291505' },
+      silver: { light: '#FFFFFF', sheen: '#F1F5F9', mid: '#CBD5E1', deep: '#64748B', dark: '#334155', rim: '#0F172A' },
+      rosegold: { light: '#FFF1F2', sheen: '#FECDD3', mid: '#E19B8A', deep: '#9A4A3A', dark: '#5C2418', rim: '#2E100A' }
     };
 
     function drawCatalogPiece(ctx, item, radius, isSelected = false) {
@@ -628,11 +663,11 @@
         ctx.restore();
       }
 
-      // Soft, realistic silhouette-hugging studio shadow
-      ctx.shadowColor = state.darkMode ? 'rgba(0, 0, 0, 0.65)' : 'rgba(28, 22, 16, 0.24)';
-      ctx.shadowBlur = Math.max(4, radius * 0.45);
+      // Soft, realistic ambient contact & drop shadow
+      ctx.shadowColor = state.darkMode ? 'rgba(0, 0, 0, 0.72)' : 'rgba(26, 20, 14, 0.28)';
+      ctx.shadowBlur = Math.max(4, radius * 0.48);
       ctx.shadowOffsetX = radius * 0.1;
-      ctx.shadowOffsetY = radius * 0.16;
+      ctx.shadowOffsetY = radius * 0.18;
 
       const shape = item.shape || 'round';
       if (shape === 'round' || shape === 'seed') {
@@ -661,6 +696,10 @@
         drawFlowerBead(ctx, item, radius);
       } else if (shape === 'heart' || shape === 'heart-spacer') {
         drawHeartShape(ctx, item, radius);
+      } else if (shape === 'sil-hex') {
+        drawSiliconeHexagon(ctx, item, radius);
+      } else if (shape === 'sil-lentil') {
+        drawSiliconeLentil(ctx, item, radius);
       } else if (['rondelle', 'disc', 'cap-dot', 'cap-hollow', 'leaf-cap', 'wreath', 'pearl-halo', 'twisted', 'fluted', 'tube-curved'].includes(shape)) {
         drawSpacerOrCap(ctx, item, radius);
       } else {
@@ -675,51 +714,80 @@
       const c2 = item.c2 || '#CBD5E1';
       const c3 = item.c3 || '#475569';
       const finish = item.finish || 'gloss';
+      const isSilicone = item.cat === 'silicone';
 
-      // 3D off-axis sphere gradient
-      const grad = ctx.createRadialGradient(-r * 0.36, -r * 0.38, r * 0.05, r * 0.08, r * 0.08, r * 1.15);
-      grad.addColorStop(0, c1);
-      grad.addColorStop(0.45, c2);
-      grad.addColorStop(0.88, c3);
-      grad.addColorStop(1, '#111111');
+      // Multi-stop 3D off-axis studio sphere gradient
+      const grad = ctx.createRadialGradient(-r * 0.35, -r * 0.38, r * 0.04, r * 0.06, r * 0.06, r * 1.18);
+      if (finish === 'pearl') {
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.28, c1);
+        grad.addColorStop(0.68, c2);
+        grad.addColorStop(0.92, c3);
+        grad.addColorStop(1, '#57534E');
+      } else if (isSilicone || finish === 'matte') {
+        grad.addColorStop(0, c1);
+        grad.addColorStop(0.38, c2);
+        grad.addColorStop(0.86, c3);
+        grad.addColorStop(1, '#1C1917');
+      } else {
+        grad.addColorStop(0, c1);
+        grad.addColorStop(0.42, c2);
+        grad.addColorStop(0.85, c3);
+        grad.addColorStop(1, '#09090B');
+      }
 
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.fillStyle = grad;
       ctx.fill();
 
+      // Clear shadow before internal layers so internal facets don't cast outer shadows
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+
       ctx.save();
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
       ctx.clip();
 
-      // Internal string drill-hole bore for translucent & crystal glass
+      // Subsurface internal glow & refracted cord channel for translucent crystals/glass
       if (['crackle', 'ab-faceted', 'translucent', 'faceted', 'oilslick', 'ombre'].includes(finish)) {
-        const boreGrad = ctx.createLinearGradient(0, -r * 0.22, 0, r * 0.22);
-        boreGrad.addColorStop(0, 'rgba(15, 23, 42, 0.28)');
-        boreGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.38)');
-        boreGrad.addColorStop(1, 'rgba(15, 23, 42, 0.34)');
+        const sss = ctx.createRadialGradient(r * 0.25, r * 0.3, r * 0.05, r * 0.2, r * 0.25, r * 0.85);
+        sss.addColorStop(0, c1);
+        sss.addColorStop(0.55, 'rgba(255,255,255,0.18)');
+        sss.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = sss;
+        ctx.fillRect(-r, -r, r * 2, r * 2);
+
+        const boreGrad = ctx.createLinearGradient(0, -r * 0.2, 0, r * 0.2);
+        boreGrad.addColorStop(0, 'rgba(15, 23, 42, 0.34)');
+        boreGrad.addColorStop(0.48, 'rgba(255, 255, 255, 0.48)');
+        boreGrad.addColorStop(1, 'rgba(15, 23, 42, 0.38)');
         ctx.fillStyle = boreGrad;
-        ctx.fillRect(-r, -r * 0.16, r * 2, r * 0.32);
+        ctx.fillRect(-r, -r * 0.15, r * 2, r * 0.3);
       }
 
-      // Drill-hole aperture shadow at poles
-      ctx.fillStyle = 'rgba(15, 15, 15, 0.42)';
+      // Recessed drill-hole openings at left and right poles
+      ctx.fillStyle = 'rgba(12, 10, 9, 0.52)';
       ctx.beginPath();
-      ctx.ellipse(-r * 0.92, 0, r * 0.1, r * 0.24, 0, 0, Math.PI * 2);
+      ctx.ellipse(-r * 0.93, 0, r * 0.09, r * 0.23, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.beginPath();
-      ctx.ellipse(r * 0.92, 0, r * 0.1, r * 0.24, 0, 0, Math.PI * 2);
+      ctx.ellipse(r * 0.93, 0, r * 0.09, r * 0.23, 0, 0, Math.PI * 2);
       ctx.fill();
 
       if (finish === 'crackle') {
-        ctx.strokeStyle = 'rgba(255,255,255,0.82)';
-        ctx.lineWidth = Math.max(0.7, r * 0.06);
+        // Internal crystalline fracture planes
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.86)';
+        ctx.lineWidth = Math.max(0.75, r * 0.065);
         const cracks = [
-          [[-0.6, -0.2], [-0.1, -0.45], [0.35, -0.1], [0.7, -0.35]],
-          [[-0.45, 0.35], [0.05, 0.05], [0.55, 0.45]],
-          [[-0.2, -0.75], [0.12, -0.15], [-0.25, 0.65]],
-          [[0.3, -0.65], [0.45, 0.15], [0.1, 0.75]]
+          [[-0.62, -0.18], [-0.12, -0.46], [0.34, -0.08], [0.72, -0.34]],
+          [[-0.48, 0.34], [0.06, 0.04], [0.56, 0.44]],
+          [[-0.22, -0.76], [0.14, -0.14], [-0.24, 0.66]],
+          [[0.28, -0.66], [0.46, 0.16], [0.08, 0.76]],
+          [[-0.55, -0.45], [-0.25, 0.15], [0.35, 0.35]]
         ];
         cracks.forEach(path => {
           ctx.beginPath();
@@ -730,51 +798,65 @@
           ctx.stroke();
         });
       } else if (finish === 'ab-faceted' || finish === 'faceted') {
-        // Multi-facet geometric reflections
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.34)';
+        // Cut-glass crown table & pavilion facets
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.38)';
         ctx.beginPath();
-        ctx.moveTo(-r * 0.55, -r * 0.25);
-        ctx.lineTo(-r * 0.15, -r * 0.62);
-        ctx.lineTo(r * 0.25, -r * 0.32);
-        ctx.lineTo(-r * 0.12, 0.05 * r);
+        ctx.moveTo(-r * 0.52, -r * 0.22);
+        ctx.lineTo(-r * 0.14, -r * 0.6);
+        ctx.lineTo(r * 0.24, -r * 0.3);
+        ctx.lineTo(-r * 0.1, 0.06 * r);
         ctx.closePath();
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
-        ctx.lineWidth = 0.8;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.2);
+        ctx.lineTo(r * 0.65, r * 0.05);
+        ctx.lineTo(r * 0.25, r * 0.72);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+        ctx.lineWidth = 0.75;
         ctx.beginPath();
         ctx.moveTo(-r * 0.85, 0); ctx.lineTo(0, -r * 0.85);
         ctx.lineTo(r * 0.85, 0); ctx.lineTo(0, r * 0.85);
         ctx.closePath();
+        ctx.moveTo(-r * 0.42, -r * 0.42); ctx.lineTo(r * 0.42, r * 0.42);
+        ctx.moveTo(r * 0.42, -r * 0.42); ctx.lineTo(-r * 0.42, r * 0.42);
         ctx.stroke();
 
         if (finish === 'ab-faceted') {
           const irid = ctx.createLinearGradient(-r, -r, r, r);
-          irid.addColorStop(0, 'rgba(244, 114, 182, 0.36)');
-          irid.addColorStop(0.5, 'rgba(56, 189, 248, 0.34)');
-          irid.addColorStop(1, 'rgba(250, 204, 21, 0.36)');
+          irid.addColorStop(0, 'rgba(244, 114, 182, 0.42)');
+          irid.addColorStop(0.35, 'rgba(56, 189, 248, 0.38)');
+          irid.addColorStop(0.7, 'rgba(52, 211, 153, 0.34)');
+          irid.addColorStop(1, 'rgba(250, 204, 21, 0.42)');
           ctx.fillStyle = irid;
           ctx.fillRect(-r, -r, r * 2, r * 2);
         }
       } else if (finish === 'pave') {
-        // Sparkling rhinestone grid dots
+        // Individual set pavé rhinestones with dark bezels & pinpoint sparkle
         for (let row = -2; row <= 2; row++) {
           for (let col = -2; col <= 2; col++) {
-            const dx = col * r * 0.36 + (row % 2) * r * 0.14;
+            const dx = col * r * 0.36 + (row % 2) * r * 0.15;
             const dy = row * r * 0.34;
-            if (dx * dx + dy * dy < r * r * 0.85) {
-              ctx.fillStyle = 'rgba(255,255,255,0.92)';
+            if (dx * dx + dy * dy < r * r * 0.84) {
+              const rg = ctx.createRadialGradient(dx - r * 0.04, dy - r * 0.04, 0.2, dx, dy, r * 0.14);
+              rg.addColorStop(0, '#FFFFFF');
+              rg.addColorStop(0.6, c1);
+              rg.addColorStop(1, c3);
+              ctx.fillStyle = rg;
               ctx.beginPath();
-              ctx.arc(dx, dy, r * 0.12, 0, Math.PI * 2);
+              ctx.arc(dx, dy, r * 0.13, 0, Math.PI * 2);
               ctx.fill();
-              ctx.strokeStyle = 'rgba(0,0,0,0.28)';
-              ctx.lineWidth = 0.5;
+              ctx.strokeStyle = 'rgba(0,0,0,0.38)';
+              ctx.lineWidth = 0.6;
               ctx.stroke();
             }
           }
         }
       } else if (finish === 'porcelain') {
-        // Hand-painted botanical blossom & leaves
         ctx.fillStyle = c3;
         ctx.beginPath();
         ctx.ellipse(-r * 0.28, r * 0.24, r * 0.28, r * 0.12, -0.5, 0, Math.PI * 2);
@@ -800,15 +882,15 @@
           ctx.fill();
         });
       } else if (finish === 'polka') {
-        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
         [[-0.4, -0.3], [0.35, -0.35], [0, 0], [-0.35, 0.4], [0.4, 0.3]].forEach(([dx, dy]) => {
           ctx.beginPath();
           ctx.arc(dx * r, dy * r, r * 0.11, 0, Math.PI * 2);
           ctx.fill();
         });
       } else if (finish === 'veined' || finish === 'banded' || finish === 'brushed') {
-        ctx.strokeStyle = finish === 'banded' ? 'rgba(255,255,255,0.34)' : c3;
-        ctx.lineWidth = Math.max(1, r * 0.1);
+        ctx.strokeStyle = finish === 'banded' ? 'rgba(255,255,255,0.36)' : c3;
+        ctx.lineWidth = Math.max(1, r * 0.11);
         ctx.beginPath();
         ctx.moveTo(-r * 0.8, -r * 0.2);
         ctx.bezierCurveTo(-r * 0.2, r * 0.3, r * 0.2, -r * 0.4, r * 0.8, r * 0.2);
@@ -816,39 +898,110 @@
       } else if (finish === 'cateye') {
         const band = ctx.createLinearGradient(0, -r, 0, r);
         band.addColorStop(0, 'rgba(255,255,255,0)');
-        band.addColorStop(0.5, 'rgba(255,255,255,0.68)');
+        band.addColorStop(0.5, 'rgba(255,255,255,0.74)');
         band.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.fillStyle = band;
-        ctx.fillRect(-r, -r * 0.24, r * 2, r * 0.48);
+        ctx.fillRect(-r, -r * 0.22, r * 2, r * 0.44);
       } else if (finish === 'oilslick') {
         const holo = ctx.createLinearGradient(-r, r, r, -r);
-        holo.addColorStop(0, 'rgba(16, 185, 129, 0.5)');
-        holo.addColorStop(0.5, 'rgba(168, 85, 247, 0.5)');
-        holo.addColorStop(1, 'rgba(56, 189, 248, 0.5)');
+        holo.addColorStop(0, 'rgba(16, 185, 129, 0.55)');
+        holo.addColorStop(0.5, 'rgba(168, 85, 247, 0.55)');
+        holo.addColorStop(1, 'rgba(56, 189, 248, 0.55)');
         ctx.fillStyle = holo;
         ctx.fillRect(-r, -r, r * 2, r * 2);
+      } else if (finish === 'sil-marble') {
+        ctx.strokeStyle = c3;
+        ctx.lineWidth = Math.max(1.4, r * 0.22);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.85, -r * 0.35);
+        ctx.bezierCurveTo(-r * 0.2, r * 0.45, r * 0.3, -r * 0.55, r * 0.85, r * 0.25);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.78)';
+        ctx.lineWidth = Math.max(1, r * 0.14);
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.7, r * 0.35);
+        ctx.bezierCurveTo(0, -r * 0.2, r * 0.2, r * 0.5, r * 0.75, -r * 0.2);
+        ctx.stroke();
+      } else if (finish === 'sil-leopard') {
+        const spots = [[-0.35, -0.25, 0.22], [0.28, -0.32, 0.2], [-0.15, 0.32, 0.24], [0.38, 0.25, 0.19], [0, -0.02, 0.18]];
+        spots.forEach(([sx, sy, sr]) => {
+          ctx.fillStyle = '#B45309';
+          ctx.beginPath();
+          ctx.arc(sx * r, sy * r, sr * r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#291505';
+          ctx.lineWidth = Math.max(1, r * 0.09);
+          ctx.beginPath();
+          ctx.arc(sx * r, sy * r, sr * r * 1.05, 0.3, Math.PI * 1.65);
+          ctx.stroke();
+        });
+      } else if (finish === 'sil-cow') {
+        ctx.fillStyle = '#18181B';
+        [[-0.4, -0.3, 0.32, 0.22], [0.35, -0.15, 0.28, 0.34], [-0.15, 0.42, 0.35, 0.24]].forEach(([cxp, cyp, rxp, ryp]) => {
+          ctx.beginPath();
+          ctx.ellipse(cxp * r, cyp * r, rxp * r, ryp * r, 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (finish === 'sil-polka') {
+        ctx.fillStyle = '#FFFFFF';
+        [[-0.42, -0.32], [0.38, -0.36], [0, 0], [-0.36, 0.42], [0.42, 0.34], [0, -0.58]].forEach(([dx, dy]) => {
+          ctx.beginPath();
+          ctx.arc(dx * r, dy * r, r * 0.13, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (finish === 'sil-confetti') {
+        const specks = [
+          [-0.4, -0.35, '#EF4444'], [0.35, -0.4, '#3B82F6'], [-0.1, -0.15, '#EAB308'],
+          [0.42, 0.15, '#22C55E'], [-0.35, 0.35, '#A855F7'], [0.12, 0.45, '#F97316']
+        ];
+        specks.forEach(([sx, sy, col]) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.roundRect(sx * r - r * 0.08, sy * r - r * 0.05, r * 0.18, r * 0.1, 2);
+          ctx.fill();
+        });
+      } else if (finish === 'sil-stripe') {
+        const bands = ['#FDA4AF', '#FDBA74', '#FEF08A', '#86EFAC', '#7DD3FC', '#D8B4FE'];
+        const bw = (r * 2) / bands.length;
+        bands.forEach((col, bi) => {
+          ctx.fillStyle = col;
+          ctx.fillRect(-r + bi * bw, -r, bw + 0.5, r * 2);
+        });
       }
 
-      // Warm studio bounce light on bottom-right rim
-      const bounce = ctx.createRadialGradient(r * 0.42, r * 0.45, r * 0.05, r * 0.42, r * 0.45, r * 0.72);
-      bounce.addColorStop(0, 'rgba(255, 248, 232, 0.34)');
-      bounce.addColorStop(1, 'rgba(255, 248, 232, 0)');
+      // Warm studio bounce light & Fresnel rim illumination
+      const bounce = ctx.createRadialGradient(r * 0.44, r * 0.46, r * 0.04, r * 0.44, r * 0.46, r * 0.78);
+      bounce.addColorStop(0, isSilicone ? 'rgba(255, 250, 240, 0.22)' : 'rgba(255, 250, 240, 0.42)');
+      bounce.addColorStop(1, 'rgba(255, 250, 240, 0)');
       ctx.fillStyle = bounce;
       ctx.fillRect(-r, -r, r * 2, r * 2);
 
-      // Crisp studio softbox specular reflection
-      if (finish !== 'matte' && finish !== 'pave') {
+      // Soft satin sheen for silicone, or crisp studio softbox reflection for glossy stones/glass
+      if (isSilicone || finish === 'matte') {
+        ctx.save();
+        ctx.translate(-r * 0.32, -r * 0.34);
+        ctx.rotate(-0.62);
+        const satin = ctx.createRadialGradient(0, 0, r * 0.02, 0, 0, r * 0.48);
+        satin.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+        satin.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = satin;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.46, r * 0.28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (finish !== 'pave') {
         ctx.save();
         ctx.translate(-r * 0.36, -r * 0.38);
         ctx.rotate(-0.62);
         ctx.beginPath();
-        ctx.ellipse(0, 0, r * 0.28, r * 0.14, 0, 0, Math.PI * 2);
-        ctx.fillStyle = finish === 'pearl' ? 'rgba(255,255,255,0.68)' : 'rgba(255,255,255,0.88)';
+        ctx.ellipse(0, 0, r * 0.29, r * 0.14, 0, 0, Math.PI * 2);
+        ctx.fillStyle = finish === 'pearl' ? 'rgba(255,255,255,0.74)' : 'rgba(255,255,255,0.92)';
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(r * 0.28, r * 0.22, r * 0.06, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.arc(r * 0.3, r * 0.22, r * 0.065, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
         ctx.fill();
         ctx.restore();
       }
@@ -856,7 +1009,7 @@
 
       ctx.beginPath();
       ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(0,0,0,0.16)';
+      ctx.strokeStyle = 'rgba(0,0,0,0.18)';
       ctx.lineWidth = 0.85;
       ctx.stroke();
     }
@@ -1018,6 +1171,112 @@
       ctx.moveTo(0, r * 0.92);
       ctx.bezierCurveTo(-r * 1.25, r * 0.15, -r * 0.75, -r * 0.92, 0, -r * 0.32);
       ctx.bezierCurveTo(r * 0.75, -r * 0.92, r * 1.25, r * 0.15, 0, r * 0.92);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawStarShape(ctx, item, r) {
+      const m = item.metal ? METAL_PALETTES[item.metal] : null;
+      ctx.fillStyle = m ? m.mid : item.c2;
+      ctx.strokeStyle = m ? m.dark : item.c3;
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rad = i % 2 === 0 ? r * 1.05 : r * 0.48;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawButterflyShape(ctx, item, r) {
+      const m = item.metal ? METAL_PALETTES[item.metal] : null;
+      ctx.fillStyle = m ? m.mid : item.c2;
+      ctx.strokeStyle = m ? m.dark : item.c3;
+      ctx.lineWidth = 0.9;
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+        ctx.beginPath();
+        ctx.ellipse(sx * r * 0.44, sy * r * 0.34, r * 0.46, sy < 0 ? r * 0.42 : r * 0.32, sx * sy * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.fillStyle = m ? m.dark : item.c3;
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.1, -r * 0.55, r * 0.2, r * 1.1, 2);
+      ctx.fill();
+    }
+
+    function drawBowShape(ctx, item, r) {
+      ctx.fillStyle = item.c2;
+      ctx.strokeStyle = item.c3;
+      ctx.lineWidth = 0.9;
+      [-1, 1].forEach(dir => {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(dir * r * 0.95, -r * 0.58);
+        ctx.quadraticCurveTo(dir * r * 1.1, 0, dir * r * 0.95, r * 0.58);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+      ctx.fillStyle = item.c1;
+      ctx.beginPath();
+      ctx.roundRect(-r * 0.2, -r * 0.24, r * 0.4, r * 0.48, 3);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawFlowerBead(ctx, item, r) {
+      ctx.fillStyle = item.c2;
+      ctx.strokeStyle = item.c3;
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * r * 0.48, Math.sin(a) * r * 0.48, r * 0.44, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.26, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawSiliconeHexagon(ctx, item, r) {
+      const grad = ctx.createLinearGradient(-r, -r, r, r);
+      grad.addColorStop(0, item.c1);
+      grad.addColorStop(0.5, item.c2);
+      grad.addColorStop(1, item.c3);
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        const px = Math.cos(a) * r * 0.98;
+        const py = Math.sin(a) * r * 0.98;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    function drawSiliconeLentil(ctx, item, r) {
+      const grad = ctx.createLinearGradient(0, -r, 0, r);
+      grad.addColorStop(0, item.c1);
+      grad.addColorStop(0.5, item.c2);
+      grad.addColorStop(1, item.c3);
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(0,0,0,0.18)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 0.62, r * 1.05, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }
@@ -1427,36 +1686,15 @@
         currentMm += 2;
         toggle = !toggle;
       }
-      showToast('Filled remaining length with 2mm seed beads');
+      showToast('Framed with 2mm seed beads');
       renderCanvas();
       triggerSaveIndicator();
     }
 
     function loadCuratedPreset() {
-      pushUndo();
-      if (state.style === 'bracelet') {
-        state.strand = [
-          'pearl-white', 'sp-zirc-gold', 'rose-quartz', 'cap-dot-gold', 'crk-white', 'cap-dot-gold',
-          'rose-quartz', 'sp-zirc-gold', 'pearl-white', 'ch-serpent-cross',
-          'pearl-white', 'sp-zirc-gold', 'rose-quartz', 'cap-dot-gold', 'crk-white', 'cap-dot-gold',
-          'rose-quartz', 'sp-zirc-gold', 'pearl-white', 'sp-zirc-gold'
-        ];
-      } else if (state.style === 'necklace') {
-        state.strand = [
-          'seed-gold-2', 'seed-gold-2', 'pearl-champagne', 'sp-zirc-gold', 'jade-milk-gold',
-          'cap-hol-gold', 'ab-champagne', 'cap-hol-gold', 'ch-sunburst',
-          'cap-hol-gold', 'ab-champagne', 'cap-hol-gold', 'jade-milk-gold', 'sp-zirc-gold',
-          'pearl-champagne', 'seed-gold-2', 'seed-gold-2'
-        ];
-      } else if (state.style === 'keychain') {
-        state.strand = [
-          'pave-champ', 'cap-dot-gold', 'crk-white', 'sp-zirc-gold',
-          'porc-rose', 'sp-zirc-gold', 'ch-tassel-silk'
-        ];
-      }
+      state.strand = [];
       state.selectedIndex = null;
       renderCanvas();
-      triggerSaveIndicator();
     }
 
     // =========================================================================
@@ -1807,7 +2045,7 @@
           state.selectedIndex = null;
           syncStyleUI();
           updateSelectionBar();
-          loadCuratedPreset();
+          renderCanvas();
         });
       });
 
@@ -1851,7 +2089,6 @@
       });
       document.getElementById('repeatFillBtn').addEventListener('click', repeatMotifToFill);
       document.getElementById('seedFillBtn').addEventListener('click', seedFillToFit);
-      document.getElementById('presetBtn').addEventListener('click', loadCuratedPreset);
 
       document.getElementById('deleteLastBtn').addEventListener('click', () => {
         if (state.strand.length === 0) return;
@@ -1991,7 +2228,6 @@
       bindEvents();
       initCanvasInteractions();
       renderLibraryGrid();
-      loadCuratedPreset();
       applyDarkMode(prefersDark, false);
       state.undoStack = [];
       updateUndoRedoButtons();
